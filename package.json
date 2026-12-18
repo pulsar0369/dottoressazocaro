@@ -20,6 +20,7 @@
     "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation tsx scripts/seed.ts",
     "import:wordpress": "cross-env NODE_OPTIONS=--no-deprecation tsx scripts/import-wordpress.ts",
+    "import:images": "cross-env NODE_OPTIONS=--no-deprecation tsx scripts/import-wordpress-images.ts",
     "test": "playwright test",
     "test:unit": "playwright test --project=unit",
     "test:e2e": "playwright test --project=e2e"

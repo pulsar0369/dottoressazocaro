@@ -51,17 +51,23 @@ Changes to `NEXT_PUBLIC_*`, `ALLOW_INDEXING` and analytics IDs take effect only 
    DATABASE_URL="<…>" PAYLOAD_SECRET="<…>" npm run import:wordpress
    ```
    Schema "push" never runs against a remote database, so the schema changes only through migrations. Imported treatments and articles arrive as **drafts awaiting clinical review**. They are published only after the doctor approves them in the admin (see [GUIDA-CMS.md](GUIDA-CMS.md)).
-9. Upload images through the admin. No images were imported from WordPress (see AUDIT §3 for licensing concerns).
+9. Import images from the old site, after the WordPress import (the Blob token must be set so files go to Vercel Blob):
+   ```bash
+   DATABASE_URL="<…>" PAYLOAD_SECRET="<…>" BLOB_READ_WRITE_TOKEN="<…>" npm run import:images
+   ```
+   This attaches each WordPress post's first usable image to the matching treatment or article, each category page's image to its category, and the doctor's portrait to the doctor profile and homepage hero. Fields that already have an image are left alone. Before/after comparisons, images that appear to come from other clinics' sites, theme demo images, logos and screenshots of text are skipped (AUDIT §3). Each file's "Fonte / licenza" records its original URL, and AI-generated images are flagged. **Licensing of the stock-style photos still has to be confirmed.** Replace or add images through the admin.
 10. In the admin, under Impostazioni sito → Richieste, set the enquiry notification email (only used if Resend is configured) and the retention period.
 
 ## 4. Schema changes (migrations)
 
 ```bash
 # 1. change collections/globals locally (schema auto-syncs on the local DB)
-npm run migrate:create add-something      # 2. generate src/migrations/<timestamp>_add-something.ts
+BLOB_READ_WRITE_TOKEN=vercel_blob_rw_dummy_0 npm run migrate:create add-something  # 2. generate src/migrations/<timestamp>_add-something.ts
 npm run generate:types                     # 3. update src/payload-types.ts
 git add src/migrations src/payload-types.ts && git commit
 ```
+
+Generate migrations with a `BLOB_READ_WRITE_TOKEN` set (any dummy value works). The Vercel Blob adapter is only enabled when the token is present, and it adds a `_objectkey` column to `media`; a migration generated without it would not match production.
 
 The next deployment applies the migration before building. Review the generated SQL, and especially any `DROP` statements, before merging. To test a migration against a copy of production, use a Neon branch.
 
