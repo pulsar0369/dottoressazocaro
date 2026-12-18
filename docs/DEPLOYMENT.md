@@ -62,10 +62,12 @@ Changes to `NEXT_PUBLIC_*`, `ALLOW_INDEXING` and analytics IDs take effect only 
 
 ```bash
 # 1. change collections/globals locally (schema auto-syncs on the local DB)
-npm run migrate:create add-something      # 2. generate src/migrations/<timestamp>_add-something.ts
+BLOB_READ_WRITE_TOKEN=vercel_blob_rw_dummy_0 npm run migrate:create add-something  # 2. generate src/migrations/<timestamp>_add-something.ts
 npm run generate:types                     # 3. update src/payload-types.ts
 git add src/migrations src/payload-types.ts && git commit
 ```
+
+Generate migrations with a `BLOB_READ_WRITE_TOKEN` set (any dummy value works). The Vercel Blob adapter is only enabled when the token is present, and it adds a `_objectkey` column to `media`; a migration generated without it would not match production.
 
 The next deployment applies the migration before building. Review the generated SQL, and especially any `DROP` statements, before merging. To test a migration against a copy of production, use a Neon branch.
 
