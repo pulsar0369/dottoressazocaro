@@ -318,6 +318,7 @@ export interface Media {
    * Le immagini IA non devono mai raffigurare il medico, lo studio o pazienti reali.
    */
   isAIGenerated?: boolean | null;
+  _objectKey?: string | null;
   folder?: (number | null) | FolderInterface;
   updatedAt: string;
   createdAt: string;
@@ -856,6 +857,7 @@ export interface MediaSelect<T extends boolean = true> {
   caption?: T;
   credit?: T;
   isAIGenerated?: T;
+  _objectKey?: T;
   folder?: T;
   updatedAt?: T;
   createdAt?: T;
