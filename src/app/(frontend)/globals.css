@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/*
+ * Design tokens — Dott.ssa Gaia Zocaro
+ * Warm ivory surfaces, charcoal type, restrained taupe accent.
+ * All text/background pairs used below meet WCAG 2.2 AA (≥ 4.5:1 for body text).
+ */
+@theme {
+  /* Surfaces */
+  --color-ivory: #faf7f2; /* page background */
+  --color-cream: #f3ede4; /* alternate sections */
+  --color-sand: #e6ddd0; /* borders, dividers */
+  --color-linen: #d9cdbd; /* stronger borders, placeholders */
+
+  /* Text */
+  --color-charcoal: #2a2624; /* primary text (14.0:1 on ivory) */
+  --color-graphite: #4f4843; /* secondary text (8.4:1 on ivory) */
+  --color-stone: #6b625b; /* muted text (5.6:1 on ivory) */
+
+  /* Accent */
+  --color-taupe: #8a7666; /* decorative only: lines, icons (4.0:1) */
+  --color-taupe-deep: #6e5c4f; /* accent text & links (5.9:1 on ivory, 5.5:1 on cream) */
+  --color-espresso: #3a322d; /* primary buttons, dark sections */
+
+  /* Feedback */
+  --color-success: #2f6b4f;
+  --color-danger: #a23b2c;
+
+  /* Typography */
+  --font-serif: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  --font-sans: var(--font-inter), 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-display: clamp(2.6rem, 1.8rem + 3.4vw, 4.75rem);
+  --text-display--line-height: 1.04;
+  --text-h1: clamp(2.25rem, 1.7rem + 2.3vw, 3.6rem);
+  --text-h1--line-height: 1.08;
+  --text-h2: clamp(1.85rem, 1.5rem + 1.5vw, 2.75rem);
+  --text-h2--line-height: 1.12;
+  --text-h3: clamp(1.35rem, 1.2rem + 0.6vw, 1.7rem);
+  --text-h3--line-height: 1.2;
+  --text-lead: clamp(1.075rem, 1rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  --tracking-eyebrow: 0.18em;
+
+  /* Layout */
+  --container-page: 76rem;
+  --container-prose: 44rem;
+  --radius-card: 0.25rem;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-ivory font-sans text-[1.0625rem] leading-relaxed text-charcoal antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif font-medium text-charcoal;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-sand text-charcoal;
+  }
+
+  /* Visible, consistent focus for keyboard users (WCAG 2.4.7 / 2.4.13). */
+  :focus-visible {
+    outline: 2px solid var(--color-taupe-deep);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-sans text-xs font-semibold tracking-eyebrow text-taupe-deep uppercase;
+  }
+
+  .link-underline {
+    @apply underline decoration-taupe/50 decoration-1 underline-offset-4 transition-colors hover:text-taupe-deep hover:decoration-taupe-deep;
+  }
+
+  /* Long-form CMS content */
+  .prose-zocaro {
+    @apply prose max-w-none prose-lg text-graphite;
+    --tw-prose-body: var(--color-graphite);
+    --tw-prose-headings: var(--color-charcoal);
+    --tw-prose-links: var(--color-taupe-deep);
+    --tw-prose-bold: var(--color-charcoal);
+    --tw-prose-bullets: var(--color-taupe);
+    --tw-prose-counters: var(--color-taupe-deep);
+    --tw-prose-quotes: var(--color-charcoal);
+    --tw-prose-quote-borders: var(--color-linen);
+    --tw-prose-hr: var(--color-sand);
+  }
+  .prose-zocaro :where(h2, h3, h4) {
+    @apply font-serif font-medium;
+  }
+  .prose-zocaro :where(h2) {
+    @apply mt-12 text-h3 md:text-[2rem];
+  }
+  .prose-zocaro :where(h3) {
+    @apply text-[1.45rem];
+  }
+  .prose-zocaro :where(a) {
+    @apply underline-offset-4;
+  }
+  .prose-zocaro :where(img) {
+    @apply rounded-card;
+  }
+}

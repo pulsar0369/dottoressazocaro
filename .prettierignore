@@ -1,0 +1,8 @@
+.next
+node_modules
+src/payload-types.ts
+src/migrations
+src/app/(payload)/admin/importMap.js
+docs/url-inventory.csv
+playwright-report
+test-results
