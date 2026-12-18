@@ -18,6 +18,7 @@
  *
  *   npm run import:images
  *   npm run import:images -- --overwrite
+ *   npm run import:images -- --reupload   (send the files to storage again)
  */
 import 'dotenv/config'
 import { getPayload } from 'payload'
@@ -25,6 +26,7 @@ import config from '../src/payload.config'
 
 const WP = process.env.WORDPRESS_URL || 'https://dottoressazocaro.com'
 const overwrite = process.argv.includes('--overwrite')
+const reupload = process.argv.includes('--reupload')
 
 /** The doctor's portrait on the old site ("Dott.ssa Gaia Zocaro, medico estetico Torino"). */
 const PORTRAIT = '2025/11/4bbf4c16-fd7d-449d-803c-99bd6e532ce3.jpg'
@@ -126,7 +128,9 @@ async function main() {
 
   const payload = await getPayload({ config })
   const log = (m: string) => payload.logger.info(`[images] ${m}`)
-  const ctx = { disableRevalidate: true }
+  // A fresh object every call: the cloud-storage plugin caches the incoming
+  // file on `context`, so a shared object makes every later upload a no-op.
+  const ctx = () => ({ disableRevalidate: true })
 
   const mediaIds = new Map<string, number>()
   async function mediaFor(p: string, fallbackAlt: string): Promise<number | undefined> {
@@ -140,13 +144,30 @@ async function main() {
     })
     let id = found.docs[0]?.id as number | undefined
     const data = files.get(p)
+    const name = p.split('/').pop()!
+    const mimetype = name.endsWith('.png')
+      ? 'image/png'
+      : name.endsWith('.webp')
+        ? 'image/webp'
+        : 'image/jpeg'
+    const alt = (p === PORTRAIT ? fallbackAlt : altByPath.get(p) || fallbackAlt).slice(0, 200)
+    if (id && data && reupload) {
+      await payload.update({
+        collection: 'media',
+        id,
+        data: { alt },
+        file: { data, name, size: data.length, mimetype },
+        overrideAccess: true,
+        context: ctx(),
+      })
+      log(`re-uploaded ${name}`)
+    }
     if (!id && data) {
-      const name = p.split('/').pop()!
       const ai = /ChatGPT-Image/i.test(name)
       const created = await payload.create({
         collection: 'media',
         data: {
-          alt: (altByPath.get(p) || fallbackAlt).slice(0, 200),
+          alt,
           credit: `${ai ? 'Generata con IA' : 'Licenza da verificare'} – dal sito precedente: ${source}`,
           isAIGenerated: ai,
         },
@@ -154,14 +175,10 @@ async function main() {
           data,
           name,
           size: data.length,
-          mimetype: name.endsWith('.png')
-            ? 'image/png'
-            : name.endsWith('.webp')
-              ? 'image/webp'
-              : 'image/jpeg',
+          mimetype,
         },
         overrideAccess: true,
-        context: ctx,
+        context: ctx(),
       })
       id = created.id as number
       log(`uploaded ${name}`)
@@ -171,6 +188,12 @@ async function main() {
   }
 
   const summary: string[] = []
+
+  if (reupload) {
+    for (const [key, p] of plan) {
+      await mediaFor(p, titleBySlug.get(key.split(':')[1]) ?? 'Immagine')
+    }
+  }
 
   async function attach(
     collection: 'treatments' | 'articles' | 'treatment-categories',
@@ -198,7 +221,7 @@ async function main() {
       // Drafts stay drafts; published docs stay published (the status is not changed).
       draft: collection !== 'treatment-categories' && !published,
       overrideAccess: true,
-      context: { ...ctx, skipClinicalReview: published },
+      context: { ...ctx(), skipClinicalReview: published },
     })
     summary.push(`${collection}/${slug} ← ${img}`)
   }
@@ -233,7 +256,7 @@ async function main() {
         slug: 'doctor-profile',
         data: { portrait } as never,
         overrideAccess: true,
-        context: ctx,
+        context: ctx(),
       })
       summary.push(`doctor-profile.portrait ← ${PORTRAIT}`)
     }
@@ -245,7 +268,7 @@ async function main() {
         slug: 'homepage',
         data: { hero: { ...home.hero, image: portrait } } as never,
         overrideAccess: true,
-        context: ctx,
+        context: ctx(),
       })
       summary.push(`homepage.hero.image ← ${PORTRAIT}`)
     }
