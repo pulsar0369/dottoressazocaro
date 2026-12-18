@@ -48,7 +48,13 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
     localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/images/**' }],
-    remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],
+    remotePatterns: [
+      { protocol: 'https', hostname: '*.public.blob.vercel-storage.com' },
+      // Local development stores uploads on disk; Payload returns absolute localhost URLs.
+      ...(isDev ? [{ protocol: 'http' as const, hostname: 'localhost' }] : []),
+    ],
+    // Allow next/image to fetch from localhost in development only.
+    dangerouslyAllowLocalIP: isDev,
   },
   async headers() {
     return [
