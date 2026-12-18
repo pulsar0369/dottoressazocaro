@@ -38,16 +38,21 @@ Changes to `NEXT_PUBLIC_*`, `ALLOW_INDEXING` and analytics IDs take effect only 
 2. **Create the database.** In Vercel → Storage, add Neon (EU region) and connect it to the project. Create a second database or branch for Preview and set its `DATABASE_URL` for the Preview environment only.
 3. **Create the Blob store** in Vercel → Storage and connect it to the project (this adds `BLOB_READ_WRITE_TOKEN`).
 4. Set the other variables from section 2. **Do not set `ALLOW_INDEXING`.**
-5. **Deploy.** The build applies `src/migrations` to the database and then builds the site. The build needs database access, because it pre-renders pages.
-6. **Create the first administrator straight away.** Open `https://<deployment>/admin`. Until a user exists, anyone who can reach that page can create the first account. Keep Vercel Deployment Protection enabled on previews.
-7. **Load content** from a developer machine pointed at the new database:
+5. **Migrate and seed each new database before its first build.** The build pre-renders pages from the CMS, so against an empty database it fails (for example on `/medico-estetico-torino`, because the doctor profile is empty). Do this once for the Production database and once for the Preview database, from a developer machine:
    ```bash
-   DATABASE_URL="<staging or production URL>" PAYLOAD_SECRET="<same as Vercel>" npm run seed
+   DATABASE_URL="<database URL>" PAYLOAD_SECRET="<same as Vercel for that environment>" npx payload migrate
+   DATABASE_URL="<database URL>" PAYLOAD_SECRET="<same as Vercel for that environment>" npm run seed
+   ```
+   The seed is idempotent and creates no user accounts, treatments or articles. If you cannot reach the database from your machine, run one deployment with the build command `npx payload migrate && npm run seed && npm run build` instead, then switch back to `npm run ci`.
+6. **Deploy.** The build applies any new `src/migrations` to the database and then builds the site. The build needs database access, because it pre-renders pages.
+7. **Create the first administrator straight away.** Open `https://<deployment>/admin`. Until a user exists, anyone who can reach that page can create the first account. Keep Vercel Deployment Protection enabled on previews.
+8. **Import the WordPress content** from a developer machine pointed at the database:
+   ```bash
    DATABASE_URL="<…>" PAYLOAD_SECRET="<…>" npm run import:wordpress
    ```
    Schema "push" never runs against a remote database, so the schema changes only through migrations. Imported treatments and articles arrive as **drafts awaiting clinical review**. They are published only after the doctor approves them in the admin (see [GUIDA-CMS.md](GUIDA-CMS.md)).
-8. Upload images through the admin. No images were imported from WordPress (see AUDIT §3 for licensing concerns).
-9. In the admin, under Impostazioni sito → Richieste, set the enquiry notification email (only used if Resend is configured) and the retention period.
+9. Upload images through the admin. No images were imported from WordPress (see AUDIT §3 for licensing concerns).
+10. In the admin, under Impostazioni sito → Richieste, set the enquiry notification email (only used if Resend is configured) and the retention period.
 
 ## 4. Schema changes (migrations)
 
