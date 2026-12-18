@@ -1,5 +1,9 @@
 /** Serialises structured data safely (escapes "<" to prevent script injection). */
-export function JsonLd({ data }: { data: Record<string, unknown> | Record<string, unknown>[] | null }) {
+export function JsonLd({
+  data,
+}: {
+  data: Record<string, unknown> | Record<string, unknown>[] | null
+}) {
   if (!data) return null
   return (
     <script

@@ -49,7 +49,10 @@ export const Users: CollectionConfig = {
       // The very first account created via /admin becomes an administrator.
       async ({ data, operation, req }) => {
         if (operation === 'create') {
-          const { totalDocs } = await req.payload.count({ collection: 'users', overrideAccess: true })
+          const { totalDocs } = await req.payload.count({
+            collection: 'users',
+            overrideAccess: true,
+          })
           if (totalDocs === 0) data.roles = ['admin']
         }
         return data

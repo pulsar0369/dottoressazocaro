@@ -25,7 +25,10 @@ export const clinicalReviewFields: Field[] = [
     name: 'clinicalReviewedAt',
     label: 'Data revisione',
     type: 'date',
-    admin: { position: 'sidebar', date: { pickerAppearance: 'dayOnly', displayFormat: 'dd/MM/yyyy' } },
+    admin: {
+      position: 'sidebar',
+      date: { pickerAppearance: 'dayOnly', displayFormat: 'dd/MM/yyyy' },
+    },
   },
   {
     name: 'reviewNotes',
@@ -33,7 +36,8 @@ export const clinicalReviewFields: Field[] = [
     type: 'textarea',
     admin: {
       position: 'sidebar',
-      description: 'Visibile solo nel pannello. Es. frasi da verificare segnalate durante l’importazione.',
+      description:
+        'Visibile solo nel pannello. Es. frasi da verificare segnalate durante l’importazione.',
     },
   },
 ]

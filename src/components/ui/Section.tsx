@@ -10,7 +10,14 @@ type Props = {
   labelledBy?: string
 }
 
-export function Section({ children, tone = 'ivory', spacing = 'default', className, id, labelledBy }: Props) {
+export function Section({
+  children,
+  tone = 'ivory',
+  spacing = 'default',
+  className,
+  id,
+  labelledBy,
+}: Props) {
   return (
     <section
       id={id}

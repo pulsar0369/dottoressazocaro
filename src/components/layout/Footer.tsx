@@ -14,16 +14,30 @@ const socialLabel: Record<string, string> = {
   linkedin: 'LinkedIn',
 }
 
-export function Footer({ settings, categories }: { settings: SiteSetting; categories: TreatmentCategory[] }) {
+export function Footer({
+  settings,
+  categories,
+}: {
+  settings: SiteSetting
+  categories: TreatmentCategory[]
+}) {
   const a = settings.address
   const year = new Date().getFullYear()
   return (
-    <footer className="bg-espresso pb-24 text-sand sm:pb-0">
+    <footer className="bg-espresso text-sand pb-24 sm:pb-0">
       <Container className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:py-20">
         <div className="lg:col-span-4">
-          <Brand name={settings.doctorName} tagline="Medicina estetica · Terapia del dolore" onDark />
-          <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-sand">{settings.professionalTitle}</p>
-          {settings.footerText ? <p className="mt-4 max-w-sm text-sm text-linen">{settings.footerText}</p> : null}
+          <Brand
+            name={settings.doctorName}
+            tagline="Medicina estetica · Terapia del dolore"
+            onDark
+          />
+          <p className="text-sand mt-6 max-w-sm text-[0.95rem] leading-relaxed">
+            {settings.professionalTitle}
+          </p>
+          {settings.footerText ? (
+            <p className="text-linen mt-4 max-w-sm text-sm">{settings.footerText}</p>
+          ) : null}
         </div>
 
         <div className="lg:col-span-3">
@@ -42,17 +56,34 @@ export function Footer({ settings, categories }: { settings: SiteSetting; catego
         <div className="lg:col-span-2">
           <h2 className="eyebrow text-linen">Studio</h2>
           <ul className="mt-5 space-y-2.5 text-[0.95rem]">
-            <li><Link href={DOCTOR_PATH} className="text-sand hover:text-ivory">Chi sono</Link></li>
-            <li><Link href={BLOG_INDEX_PATH} className="text-sand hover:text-ivory">Blog</Link></li>
-            <li><Link href={CONTACT_PATH} className="text-sand hover:text-ivory">Contatti</Link></li>
+            <li>
+              <Link href={DOCTOR_PATH} className="text-sand hover:text-ivory">
+                Chi sono
+              </Link>
+            </li>
+            <li>
+              <Link href={BLOG_INDEX_PATH} className="text-sand hover:text-ivory">
+                Blog
+              </Link>
+            </li>
+            <li>
+              <Link href={CONTACT_PATH} className="text-sand hover:text-ivory">
+                Contatti
+              </Link>
+            </li>
           </ul>
           {settings.socialLinks?.length ? (
             <>
-              <h2 className="eyebrow mt-8 text-linen">Social</h2>
+              <h2 className="eyebrow text-linen mt-8">Social</h2>
               <ul className="mt-4 space-y-2.5 text-[0.95rem]">
                 {settings.socialLinks.map((s) => (
                   <li key={s.url}>
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-sand hover:text-ivory">
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sand hover:text-ivory"
+                    >
                       {socialLabel[s.platform] ?? s.platform}
                       <span className="sr-only"> (si apre in una nuova finestra)</span>
                     </a>
@@ -83,13 +114,15 @@ export function Footer({ settings, categories }: { settings: SiteSetting; catego
                 </a>
               </p>
             ) : null}
-            {settings.availabilityNote ? <p className="text-linen">{settings.availabilityNote}</p> : null}
+            {settings.availabilityNote ? (
+              <p className="text-linen">{settings.availabilityNote}</p>
+            ) : null}
           </address>
         </div>
       </Container>
 
-      <div className="border-t border-ivory/10">
-        <Container className="flex flex-col gap-4 py-6 text-[0.8rem] text-linen lg:flex-row lg:items-center lg:justify-between">
+      <div className="border-ivory/10 border-t">
+        <Container className="text-linen flex flex-col gap-4 py-6 text-[0.8rem] lg:flex-row lg:items-center lg:justify-between">
           <p>
             © {year} {settings.practiceName}
             {settings.vatNumber ? ` · P. IVA ${settings.vatNumber}` : ''}

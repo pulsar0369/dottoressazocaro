@@ -7,6 +7,7 @@ import { X } from 'lucide-react'
 import { buttonClasses } from '@/components/ui/Button'
 import {
   OPEN_PREFERENCES_EVENT,
+  clearTrackingCookies,
   readConsentCookie,
   writeConsentCookie,
   type ConsentState,
@@ -29,6 +30,9 @@ export function ConsentManager({ gtmId, gaId }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const pathname = usePathname()
 
+  // The cookie is only readable on the client; reading it after hydration keeps
+  // server and client markup identical (banner hidden until consent is known).
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setConsent(readConsentCookie()), [])
 
   useEffect(() => {
@@ -69,6 +73,7 @@ export function ConsentManager({ gtmId, gaId }: Props) {
 
   const save = useCallback((statistics: boolean, marketing: boolean) => {
     setConsent(writeConsentCookie({ statistics, marketing }))
+    clearTrackingCookies({ statistics, marketing })
     setPrefsOpen(false)
     // Withdrawing consent after analytics loaded: reload so no script keeps running.
     if (window.__zocaroStatisticsConsent && !statistics) window.location.reload()
@@ -83,18 +88,18 @@ export function ConsentManager({ gtmId, gaId }: Props) {
       {showBanner ? (
         <section
           aria-label="Informativa sui cookie"
-          className="fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-3xl border border-sand bg-ivory p-5 shadow-[0_24px_60px_-20px_rgba(42,38,36,0.35)] sm:bottom-5 sm:p-6"
+          className="border-sand bg-ivory fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-3xl border p-5 shadow-[0_24px_60px_-20px_rgba(42,38,36,0.35)] sm:bottom-5 sm:p-6"
         >
           <button
             type="button"
             onClick={() => save(false, false)}
-            className="absolute top-2 right-2 inline-flex size-10 items-center justify-center rounded-full text-stone hover:bg-cream"
+            className="text-stone hover:bg-cream absolute top-2 right-2 inline-flex size-10 items-center justify-center rounded-full"
             aria-label="Chiudi e rifiuta i cookie non necessari"
           >
             <X aria-hidden className="size-5" />
           </button>
           <h2 className="pr-10 font-serif text-xl sm:text-2xl">Rispettiamo la tua privacy</h2>
-          <p className="mt-2 text-sm text-graphite sm:text-[0.95rem]">
+          <p className="text-graphite mt-2 text-sm sm:text-[0.95rem]">
             Usiamo cookie tecnici necessari al funzionamento del sito.
             {analyticsConfigured
               ? ' Con il tuo consenso useremmo anche cookie statistici per capire come migliorare il sito.'
@@ -105,13 +110,25 @@ export function ConsentManager({ gtmId, gaId }: Props) {
             </Link>
           </p>
           <div className="mt-4 grid grid-cols-3 gap-2 sm:mt-5 sm:gap-3">
-            <button type="button" className={buttonClasses('secondary', 'sm', 'px-2 sm:min-h-12')} onClick={() => save(false, false)}>
+            <button
+              type="button"
+              className={buttonClasses('secondary', 'sm', 'px-2 sm:min-h-12')}
+              onClick={() => save(false, false)}
+            >
               Rifiuta
             </button>
-            <button type="button" className={buttonClasses('secondary', 'sm', 'px-2 sm:min-h-12')} onClick={() => setPrefsOpen(true)}>
+            <button
+              type="button"
+              className={buttonClasses('secondary', 'sm', 'px-2 sm:min-h-12')}
+              onClick={() => setPrefsOpen(true)}
+            >
               Personalizza
             </button>
-            <button type="button" className={buttonClasses('primary', 'sm', 'px-2 sm:min-h-12')} onClick={() => save(true, true)}>
+            <button
+              type="button"
+              className={buttonClasses('primary', 'sm', 'px-2 sm:min-h-12')}
+              onClick={() => save(true, true)}
+            >
               Accetta
             </button>
           </div>
@@ -122,7 +139,7 @@ export function ConsentManager({ gtmId, gaId }: Props) {
         ref={dialogRef}
         onClose={() => setPrefsOpen(false)}
         aria-labelledby="consent-title"
-        className="m-auto w-[min(36rem,calc(100%-2rem))] bg-ivory p-0 text-charcoal backdrop:bg-charcoal/50"
+        className="bg-ivory text-charcoal backdrop:bg-charcoal/50 m-auto w-[min(36rem,calc(100%-2rem))] p-0"
       >
         {prefsOpen ? (
           <PreferencesForm
@@ -161,12 +178,18 @@ function PreferencesForm({
       <h2 id="consent-title" className="font-serif text-[1.9rem]">
         Preferenze cookie
       </h2>
-      <p className="mt-2 text-[0.95rem] text-graphite">
-        Scegli quali categorie di cookie autorizzare. I cookie necessari non possono essere disattivati.
+      <p className="text-graphite mt-2 text-[0.95rem]">
+        Scegli quali categorie di cookie autorizzare. I cookie necessari non possono essere
+        disattivati.
       </p>
-      <fieldset className="mt-6 divide-y divide-sand border-y border-sand">
+      <fieldset className="divide-sand border-sand mt-6 divide-y border-y">
         <legend className="sr-only">Categorie di cookie</legend>
-        <Row title="Necessari" description="Funzionamento del sito, sicurezza e memorizzazione delle tue preferenze." checked disabled />
+        <Row
+          title="Necessari"
+          description="Funzionamento del sito, sicurezza e memorizzazione delle tue preferenze."
+          checked
+          disabled
+        />
         <Row
           title="Statistici"
           description={
@@ -194,7 +217,11 @@ function PreferencesForm({
         <button type="button" onClick={onCancel} className={buttonClasses('ghost', 'md')}>
           Annulla
         </button>
-        <button type="button" onClick={() => onSave(false, false)} className={buttonClasses('secondary', 'md')}>
+        <button
+          type="button"
+          onClick={() => onSave(false, false)}
+          className={buttonClasses('secondary', 'md')}
+        >
           Rifiuta tutti
         </button>
         <button type="submit" className={buttonClasses('primary', 'md')}>
@@ -222,10 +249,10 @@ function Row({
   return (
     <div className="flex items-start justify-between gap-6 py-4">
       <div>
-        <label htmlFor={id} className="font-medium text-charcoal">
+        <label htmlFor={id} className="text-charcoal font-medium">
           {title}
         </label>
-        <p id={`${id}-desc`} className="mt-1 text-sm text-stone">
+        <p id={`${id}-desc`} className="text-stone mt-1 text-sm">
           {description}
         </p>
       </div>
@@ -237,7 +264,7 @@ function Row({
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange?.(e.target.checked)}
-        className="mt-1 size-5 shrink-0 accent-espresso disabled:opacity-50"
+        className="accent-espresso mt-1 size-5 shrink-0 disabled:opacity-50"
       />
     </div>
   )

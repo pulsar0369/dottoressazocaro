@@ -53,6 +53,8 @@ export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SITE_URL || undefined,
   admin: {
     user: Users.slug,
+    // Built-in avatar: the Gravatar default would send a hash of the user's email to a third party.
+    avatar: 'default',
     importMap: { baseDir: path.resolve(dirname) },
     meta: {
       titleSuffix: ' · Pannello Dott.ssa Zocaro',
@@ -73,7 +75,9 @@ export default buildConfig({
       UnorderedListFeature(),
       OrderedListFeature(),
       BlockquoteFeature(),
-      LinkFeature({ enabledCollections: ['treatments', 'articles', 'pages', 'treatment-categories'] }),
+      LinkFeature({
+        enabledCollections: ['treatments', 'articles', 'pages', 'treatment-categories'],
+      }),
       UploadFeature({ collections: { media: { fields: [] } } }),
       FixedToolbarFeature(),
       InlineToolbarFeature(),
@@ -85,7 +89,13 @@ export default buildConfig({
     pool: { connectionString: process.env.DATABASE_URL || '' },
     migrationDir: path.resolve(dirname, 'migrations'),
     // Schema changes in production only through migrations (npm run migrate).
-    push: process.env.NODE_ENV !== 'production' && process.env.PAYLOAD_DB_PUSH !== 'false',
+    // Schema auto-sync ("push") only on a local development database. Remote
+    // databases (staging/production) change exclusively through migrations, even
+    // when a seed or import script is run against them from a laptop.
+    push:
+      process.env.PAYLOAD_DB_PUSH !== 'false' &&
+      process.env.NODE_ENV !== 'production' &&
+      /@(localhost|127\.0\.0\.1)(:\d+)?\//.test(process.env.DATABASE_URL || ''),
   }),
   email: process.env.RESEND_API_KEY
     ? resendAdapter({

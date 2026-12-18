@@ -10,8 +10,10 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary: 'bg-espresso text-ivory hover:bg-charcoal',
-  secondary: 'border border-charcoal/25 text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-ivory',
-  ghost: 'text-charcoal underline decoration-taupe/50 underline-offset-[6px] hover:decoration-charcoal',
+  secondary:
+    'border border-charcoal/25 text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-ivory',
+  ghost:
+    'text-charcoal underline decoration-taupe/50 underline-offset-[6px] hover:decoration-charcoal',
   light: 'bg-ivory text-espresso hover:bg-cream',
 }
 
@@ -21,8 +23,11 @@ const sizes: Record<Size, string> = {
   lg: 'min-h-14 px-8 text-base',
 }
 
-export const buttonClasses = (variant: Variant = 'primary', size: Size = 'md', className?: string) =>
-  cn(base, variants[variant], variant !== 'ghost' && sizes[size], className)
+export const buttonClasses = (
+  variant: Variant = 'primary',
+  size: Size = 'md',
+  className?: string,
+) => cn(base, variants[variant], variant !== 'ghost' && sizes[size], className)
 
 type LinkProps = Omit<ComponentProps<typeof Link>, 'className'> & {
   variant?: Variant

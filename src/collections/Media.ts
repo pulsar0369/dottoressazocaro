@@ -33,7 +33,10 @@ export const Media: CollectionConfig = {
       name: 'isAIGenerated',
       label: 'Immagine generata con IA',
       type: 'checkbox',
-      admin: { description: 'Le immagini IA non devono mai raffigurare il medico, lo studio o pazienti reali.' },
+      admin: {
+        description:
+          'Le immagini IA non devono mai raffigurare il medico, lo studio o pazienti reali.',
+      },
     },
   ],
   upload: {

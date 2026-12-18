@@ -20,7 +20,12 @@ export const parseConsent = (raw: string | undefined | null): ConsentState | nul
   try {
     const data = JSON.parse(decodeURIComponent(raw)) as Partial<ConsentState>
     if (data.v !== CONSENT_VERSION) return null
-    return { v: CONSENT_VERSION, statistics: !!data.statistics, marketing: !!data.marketing, ts: String(data.ts ?? '') }
+    return {
+      v: CONSENT_VERSION,
+      statistics: !!data.statistics,
+      marketing: !!data.marketing,
+      ts: String(data.ts ?? ''),
+    }
   } catch {
     return null
   }
@@ -42,3 +47,25 @@ export const writeConsentCookie = (state: Omit<ConsentState, 'v' | 'ts'>): Conse
 }
 
 export const OPEN_PREFERENCES_EVENT = 'zocaro:open-consent'
+
+/**
+ * Deletes Google cookies set under a consent that has since been withdrawn
+ * (statistics: _ga, _ga_*, _gid, _gat*; marketing: _gcl_*). Cookies may have
+ * been written on the host or on a parent domain, so every level is cleared.
+ */
+export const clearTrackingCookies = ({
+  statistics,
+  marketing,
+}: Omit<ConsentState, 'v' | 'ts'>): void => {
+  const patterns = [
+    ...(statistics ? [] : [/^_ga($|_)/, /^_gid$/, /^_gat/]),
+    ...(marketing ? [] : [/^_gcl_/]),
+  ]
+  if (!patterns.length) return
+  const parts = location.hostname.split('.')
+  const domains = ['', ...parts.slice(0, -1).map((_, i) => `; Domain=.${parts.slice(i).join('.')}`)]
+  for (const name of document.cookie.split('; ').map((c) => c.split('=')[0])) {
+    if (!patterns.some((re) => re.test(name))) continue
+    for (const domain of domains) document.cookie = `${name}=; Max-Age=0; Path=/${domain}`
+  }
+}

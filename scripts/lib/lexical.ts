@@ -4,7 +4,15 @@
  */
 type Node = Record<string, unknown>
 
-const text = (t: string, format = 0): Node => ({ type: 'text', text: t, format, detail: 0, mode: 'normal', style: '', version: 1 })
+const text = (t: string, format = 0): Node => ({
+  type: 'text',
+  text: t,
+  format,
+  detail: 0,
+  mode: 'normal',
+  style: '',
+  version: 1,
+})
 
 const block = (type: string, children: Node[], extra: Node = {}): Node => ({
   type,

@@ -14,7 +14,7 @@ export const TreatmentCategories: CollectionConfig = {
     useAsTitle: 'name',
     defaultColumns: ['name', 'slug', 'urlPlacement', 'order', '_status'],
     group: 'Trattamenti',
-    preview: (doc) => `/next/preview?path=${encodeURIComponent(categoryPath(doc as never))}`,
+    preview: (doc) => `/next/preview/?path=${encodeURIComponent(categoryPath(doc as never))}`,
   },
   defaultSort: 'order',
   versions: { drafts: true, maxPerDoc: 25 },

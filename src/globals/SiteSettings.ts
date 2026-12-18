@@ -26,7 +26,10 @@ export const SiteSettings: GlobalConfig = {
               label: 'Qualifica professionale',
               type: 'text',
               required: true,
-              admin: { description: 'Es. "Medico Chirurgo Specialista in Anestesia e Rianimazione". Deve essere verificata.' },
+              admin: {
+                description:
+                  'Es. "Medico Chirurgo Specialista in Anestesia e Rianimazione". Deve essere verificata.',
+              },
             },
             { name: 'logo', label: 'Logo', type: 'upload', relationTo: 'media' },
             { name: 'vatNumber', label: 'Partita IVA', type: 'text' },
@@ -34,7 +37,10 @@ export const SiteSettings: GlobalConfig = {
               name: 'medicalRegistration',
               label: 'Iscrizione Ordine dei Medici',
               type: 'text',
-              admin: { description: 'Es. "Iscritta all’Ordine dei Medici Chirurghi e Odontoiatri di Torino n. …". Mostrata nel footer.' },
+              admin: {
+                description:
+                  'Es. "Iscritta all’Ordine dei Medici Chirurghi e Odontoiatri di Torino n. …". Mostrata nel footer.',
+              },
             },
           ],
         },
@@ -48,16 +54,25 @@ export const SiteSettings: GlobalConfig = {
               required: true,
               admin: { description: 'Es. +393383304716. Usato per il link "Chiama".' },
               validate: (v: unknown) =>
-                typeof v === 'string' && /^\+\d{8,15}$/.test(v) ? true : 'Formato: +39 seguito dal numero, senza spazi.',
+                typeof v === 'string' && /^\+\d{8,15}$/.test(v)
+                  ? true
+                  : 'Formato: +39 seguito dal numero, senza spazi.',
             },
-            { name: 'phoneDisplay', label: 'Telefono (come mostrato)', type: 'text', required: true },
+            {
+              name: 'phoneDisplay',
+              label: 'Telefono (come mostrato)',
+              type: 'text',
+              required: true,
+            },
             {
               name: 'whatsapp',
               label: 'Numero WhatsApp (formato internazionale)',
               type: 'text',
               admin: { description: 'Lasciare vuoto per nascondere i pulsanti WhatsApp.' },
               validate: (v: unknown) =>
-                !v || (typeof v === 'string' && /^\+\d{8,15}$/.test(v)) ? true : 'Formato: +39 seguito dal numero.',
+                !v || (typeof v === 'string' && /^\+\d{8,15}$/.test(v))
+                  ? true
+                  : 'Formato: +39 seguito dal numero.',
             },
             { name: 'email', label: 'Email pubblica', type: 'email' },
             {
@@ -96,8 +111,20 @@ export const SiteSettings: GlobalConfig = {
               type: 'array',
               labels: { singular: 'Fascia oraria', plural: 'Orari' },
               fields: [
-                { name: 'days', label: 'Giorni', type: 'text', required: true, admin: { description: 'Es. "Lunedì – Venerdì"' } },
-                { name: 'hours', label: 'Orario', type: 'text', required: true, admin: { description: 'Es. "9:00 – 19:00"' } },
+                {
+                  name: 'days',
+                  label: 'Giorni',
+                  type: 'text',
+                  required: true,
+                  admin: { description: 'Es. "Lunedì – Venerdì"' },
+                },
+                {
+                  name: 'hours',
+                  label: 'Orario',
+                  type: 'text',
+                  required: true,
+                  admin: { description: 'Es. "9:00 – 19:00"' },
+                },
               ],
             },
           ],
@@ -138,7 +165,13 @@ export const SiteSettings: GlobalConfig = {
               },
               fields: [
                 { name: 'label', label: 'Etichetta', type: 'text', required: true },
-                { name: 'href', label: 'Percorso', type: 'text', required: true, validate: internalPath },
+                {
+                  name: 'href',
+                  label: 'Percorso',
+                  type: 'text',
+                  required: true,
+                  validate: internalPath,
+                },
                 {
                   name: 'showTreatmentsMenu',
                   label: 'Apri il sottomenu delle categorie di trattamento',
@@ -151,8 +184,19 @@ export const SiteSettings: GlobalConfig = {
               label: 'Pulsante principale',
               type: 'group',
               fields: [
-                { name: 'label', label: 'Etichetta', type: 'text', defaultValue: 'Prenota una visita' },
-                { name: 'href', label: 'Percorso', type: 'text', defaultValue: '/contatti-medico-estetico-torino/', validate: internalPath },
+                {
+                  name: 'label',
+                  label: 'Etichetta',
+                  type: 'text',
+                  defaultValue: 'Prenota una visita',
+                },
+                {
+                  name: 'href',
+                  label: 'Percorso',
+                  type: 'text',
+                  defaultValue: '/contatti-medico-estetico-torino/',
+                  validate: internalPath,
+                },
               ],
             },
           ],
@@ -167,7 +211,13 @@ export const SiteSettings: GlobalConfig = {
               type: 'array',
               fields: [
                 { name: 'label', label: 'Etichetta', type: 'text', required: true },
-                { name: 'href', label: 'Percorso', type: 'text', required: true, validate: internalPath },
+                {
+                  name: 'href',
+                  label: 'Percorso',
+                  type: 'text',
+                  required: true,
+                  validate: internalPath,
+                },
               ],
             },
             {
@@ -181,9 +231,24 @@ export const SiteSettings: GlobalConfig = {
         {
           label: 'SEO predefinita',
           fields: [
-            { name: 'titleSuffix', label: 'Suffisso titoli', type: 'text', defaultValue: 'Dott.ssa Gaia Zocaro' },
-            { name: 'defaultDescription', label: 'Meta description predefinita', type: 'textarea', maxLength: 170 },
-            { name: 'defaultOgImage', label: 'Immagine di condivisione predefinita', type: 'upload', relationTo: 'media' },
+            {
+              name: 'titleSuffix',
+              label: 'Suffisso titoli',
+              type: 'text',
+              defaultValue: 'Dott.ssa Gaia Zocaro',
+            },
+            {
+              name: 'defaultDescription',
+              label: 'Meta description predefinita',
+              type: 'textarea',
+              maxLength: 170,
+            },
+            {
+              name: 'defaultOgImage',
+              label: 'Immagine di condivisione predefinita',
+              type: 'upload',
+              relationTo: 'media',
+            },
             {
               name: 'serviceArea',
               label: 'Area servita',
@@ -200,7 +265,10 @@ export const SiteSettings: GlobalConfig = {
               name: 'enquiryNotificationEmail',
               label: 'Email che riceve le notifiche',
               type: 'email',
-              access: { read: ({ req }) => Boolean(req.user), update: ({ req }) => Boolean(req.user) },
+              access: {
+                read: ({ req }) => Boolean(req.user),
+                update: ({ req }) => Boolean(req.user),
+              },
               admin: { description: 'Se vuota, le richieste vengono solo salvate nel pannello.' },
             },
             {
@@ -210,7 +278,10 @@ export const SiteSettings: GlobalConfig = {
               defaultValue: 365,
               min: 30,
               access: { read: ({ req }) => Boolean(req.user) },
-              admin: { description: 'Le richieste più vecchie vengono eliminate automaticamente. Da confermare con il consulente privacy.' },
+              admin: {
+                description:
+                  'Le richieste più vecchie vengono eliminate automaticamente. Da confermare con il consulente privacy.',
+              },
             },
           ],
         },
@@ -219,4 +290,3 @@ export const SiteSettings: GlobalConfig = {
   ],
   hooks: { afterChange: [revalidateGlobal] },
 }
-

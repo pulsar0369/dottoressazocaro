@@ -23,11 +23,11 @@ export function MobileMenu({ items, categories, cta, phone, whatsappHref, brand 
   const close = () => ref.current?.close()
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         type="button"
         onClick={open}
-        className="inline-flex size-11 items-center justify-center rounded-full text-charcoal hover:bg-cream"
+        className="text-charcoal hover:bg-cream inline-flex size-11 items-center justify-center rounded-full"
         aria-label="Apri il menu"
         aria-haspopup="dialog"
       >
@@ -37,14 +37,14 @@ export function MobileMenu({ items, categories, cta, phone, whatsappHref, brand 
         ref={ref}
         aria-label="Menu"
         onClose={() => (document.documentElement.style.overflow = '')}
-        className="m-0 h-dvh max-h-none w-full max-w-none bg-ivory p-0 text-charcoal backdrop:bg-charcoal/40 open:flex open:flex-col"
+        className="bg-ivory text-charcoal backdrop:bg-charcoal/40 m-0 h-dvh max-h-none w-full max-w-none p-0 open:flex open:flex-col"
       >
-        <div className="flex items-center justify-between border-b border-sand px-5 py-4">
+        <div className="border-sand flex items-center justify-between border-b px-5 py-4">
           <span className="font-serif text-xl">{brand.name}</span>
           <button
             type="button"
             onClick={close}
-            className="inline-flex size-11 items-center justify-center rounded-full hover:bg-cream"
+            className="hover:bg-cream inline-flex size-11 items-center justify-center rounded-full"
             aria-label="Chiudi il menu"
             autoFocus
           >
@@ -64,10 +64,14 @@ export function MobileMenu({ items, categories, cta, phone, whatsappHref, brand 
                   {item.label}
                 </Link>
                 {item.showTreatmentsMenu && categories.length > 0 ? (
-                  <ul className="mb-3 ml-1 border-l border-sand pl-4">
+                  <ul className="border-sand mb-3 ml-1 border-l pl-4">
                     {categories.map((c) => (
                       <li key={c.href}>
-                        <Link href={c.href} onClick={close} className="block py-2 text-[0.98rem] text-graphite">
+                        <Link
+                          href={c.href}
+                          onClick={close}
+                          className="text-graphite block py-2 text-[0.98rem]"
+                        >
                           {c.name}
                         </Link>
                       </li>
@@ -78,8 +82,14 @@ export function MobileMenu({ items, categories, cta, phone, whatsappHref, brand 
             ))}
           </ul>
         </nav>
-        <div className="space-y-3 border-t border-sand px-5 py-5">
-          <Link href={cta.href} onClick={close} className={buttonClasses('primary', 'lg', 'w-full')} data-track="appointment_cta_click" data-track-label="mobile_menu">
+        <div className="border-sand space-y-3 border-t px-5 py-5">
+          <Link
+            href={cta.href}
+            onClick={close}
+            className={buttonClasses('primary', 'lg', 'w-full')}
+            data-track="appointment_cta_click"
+            data-track-label="mobile_menu"
+          >
             {cta.label}
           </Link>
           <div className="grid grid-cols-2 gap-3">
@@ -89,7 +99,12 @@ export function MobileMenu({ items, categories, cta, phone, whatsappHref, brand 
               </a>
             ) : null}
             {whatsappHref ? (
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={buttonClasses('secondary', 'md', 'w-full')}>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonClasses('secondary', 'md', 'w-full')}
+              >
                 <MessageCircle aria-hidden className="size-4" /> WhatsApp
               </a>
             ) : null}

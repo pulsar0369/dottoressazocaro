@@ -142,7 +142,7 @@ All of the following are imported into the new CMS. Clinical text stays subject 
 /privacy-e-policy-ue/  /cookie-policy-ue/      Legal (kept; drafts for legal review)
 /note-legali/                                  NEW: legal information (draft)
 /accessibilita/                                NEW: accessibility statement (draft)
-/feed/                                         RSS for articles (kept)
+/feed/                                         301 -> /feed.xml (RSS for articles)
 ```
 
 - Category pages list their treatments, which fixes the orphaned content.

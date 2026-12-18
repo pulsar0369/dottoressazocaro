@@ -7,6 +7,7 @@ import { Footer } from '@/components/layout/Footer'
 import { getNavData } from '@/components/layout/getNavData'
 import { Header } from '@/components/layout/Header'
 import { MobileActionBar } from '@/components/layout/MobileActionBar'
+import { PreviewBanner } from '@/components/layout/PreviewBanner'
 import { SkipLink } from '@/components/layout/SkipLink'
 import { JsonLd } from '@/components/shared/JsonLd'
 import { getCategories, getDoctorProfile, getSiteSettings } from '@/lib/data'
@@ -43,13 +44,17 @@ export default async function FrontendLayout({ children }: { children: ReactNode
     <html lang="it" className={`${cormorant.variable} ${inter.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <SkipLink />
+        <PreviewBanner />
         <Header nav={nav} />
         <main id="contenuto" className="flex-1" tabIndex={-1}>
           {children}
         </main>
         <Footer settings={settings} categories={categories} />
         <MobileActionBar nav={nav} />
-        <ConsentManager gtmId={process.env.GOOGLE_TAG_MANAGER_ID || undefined} gaId={process.env.GA_MEASUREMENT_ID || undefined} />
+        <ConsentManager
+          gtmId={process.env.GOOGLE_TAG_MANAGER_ID || undefined}
+          gaId={process.env.GA_MEASUREMENT_ID || undefined}
+        />
         <JsonLd data={siteJsonLd(settings, doctor)} />
       </body>
     </html>

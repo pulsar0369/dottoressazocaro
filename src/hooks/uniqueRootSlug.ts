@@ -14,14 +14,24 @@ export const RESERVED_ROOT_SLUGS = [
   '_next',
 ]
 
-const ROOT_COLLECTIONS: CollectionSlug[] = ['pages', 'treatments', 'articles', 'treatment-categories']
+const ROOT_COLLECTIONS: CollectionSlug[] = [
+  'pages',
+  'treatments',
+  'articles',
+  'treatment-categories',
+]
 
 /**
  * Treatments, articles, pages and root-level categories all live at `/{slug}/`,
  * so a slug must be unique across all of them (WordPress allowed duplicates,
  * which hid two posts: see docs/AUDIT.md §2).
  */
-export const uniqueRootSlug: CollectionBeforeValidateHook = async ({ data, originalDoc, collection, req }) => {
+export const uniqueRootSlug: CollectionBeforeValidateHook = async ({
+  data,
+  originalDoc,
+  collection,
+  req,
+}) => {
   const slug = data?.slug ?? originalDoc?.slug
   if (!slug || typeof slug !== 'string') return data
 

@@ -12,9 +12,9 @@ export function Trust({ trust }: { trust: Homepage['trust'] }) {
         </h2>
         <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
           {trust.items.map((t) => (
-            <div key={t.id ?? t.title} className="border-t border-linen pt-5">
-              <dt className="font-serif text-[1.45rem] text-charcoal">{t.title}</dt>
-              <dd className="mt-2 text-graphite">{t.text}</dd>
+            <div key={t.id ?? t.title} className="border-linen border-t pt-5">
+              <dt className="text-charcoal font-serif text-[1.45rem]">{t.title}</dt>
+              <dd className="text-graphite mt-2">{t.text}</dd>
             </div>
           ))}
         </dl>

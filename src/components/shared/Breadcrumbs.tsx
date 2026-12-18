@@ -11,7 +11,7 @@ export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: 
   return (
     <>
       <nav aria-label="Percorso" className={className}>
-        <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.82rem] text-stone">
+        <ol className="text-stone flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.82rem]">
           {all.map((c, i) => {
             const last = i === all.length - 1
             return (
@@ -25,7 +25,7 @@ export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: 
                     <Link href={c.href} className="hover:text-charcoal hover:underline">
                       {c.label}
                     </Link>
-                    <ChevronRight aria-hidden className="size-3.5 text-taupe" />
+                    <ChevronRight aria-hidden className="text-taupe size-3.5" />
                   </>
                 )}
               </li>

@@ -36,7 +36,8 @@ const categories = [
     name: 'Trattamenti viso',
     slug: 'trattamenti-viso-di-medicina-estetica',
     order: 2,
-    shortDescription: 'Una panoramica dei trattamenti di medicina estetica dedicati al viso: filler, tossina botulinica e contouring.',
+    shortDescription:
+      'Una panoramica dei trattamenti di medicina estetica dedicati al viso: filler, tossina botulinica e contouring.',
     meta: {
       title: 'Trattamenti viso di medicina estetica | Dott.ssa Zocaro',
       description:
@@ -47,7 +48,8 @@ const categories = [
     name: 'Peeling e biorivitalizzazione',
     slug: 'peeling-biorivitalizzazione',
     order: 3,
-    shortDescription: 'Peeling, biorivitalizzazione e skinbooster per la luminosità, l’idratazione e l’elasticità della pelle.',
+    shortDescription:
+      'Peeling, biorivitalizzazione e skinbooster per la luminosità, l’idratazione e l’elasticità della pelle.',
     meta: {
       title: 'Peeling Biorivitalizzazione Torino | Medicina Estetica Dott.ssa Zocaro',
       description:
@@ -58,7 +60,8 @@ const categories = [
     name: 'Trattamenti laser',
     slug: 'trattamenti-laser',
     order: 4,
-    shortDescription: 'Laser medicale per macchie, rughe, cicatrici, epilazione e rimozione dei tatuaggi.',
+    shortDescription:
+      'Laser medicale per macchie, rughe, cicatrici, epilazione e rimozione dei tatuaggi.',
     meta: {
       title: 'Trattamenti Laser Torino | Medicina Estetica dott.ssa Zocaro',
       description:
@@ -69,7 +72,8 @@ const categories = [
     name: 'Mesoterapia',
     slug: 'mesoterapia',
     order: 5,
-    shortDescription: 'Microiniezioni mirate per viso e corpo, indicate per pelle, microcircolo, cellulite e capelli.',
+    shortDescription:
+      'Microiniezioni mirate per viso e corpo, indicate per pelle, microcircolo, cellulite e capelli.',
     meta: {
       title: 'Mesoterapia Torino | Medicina Estetica Dott.ssa Zocaro',
       description:
@@ -80,7 +84,8 @@ const categories = [
     name: 'Carbossiterapia',
     slug: 'carbossiterapia',
     order: 6,
-    shortDescription: 'Trattamento con anidride carbonica medicale per microcircolazione, tono della pelle, cellulite e lassità.',
+    shortDescription:
+      'Trattamento con anidride carbonica medicale per microcircolazione, tono della pelle, cellulite e lassità.',
     meta: {
       title: 'Carbossiterapia Torino | Medicina Estetica Dott.ssa Zocaro',
       description:
@@ -91,7 +96,8 @@ const categories = [
     name: 'Trattamenti PRP',
     slug: 'trattamenti-prp',
     order: 7,
-    shortDescription: 'Plasma ricco di piastrine: tecnica rigenerativa per il viso e per il cuoio capelluto.',
+    shortDescription:
+      'Plasma ricco di piastrine: tecnica rigenerativa per il viso e per il cuoio capelluto.',
     meta: {
       title: 'Trattamenti PRP Torino | Medicina Estetica Dott.ssa Zocaro',
       description:
@@ -135,7 +141,8 @@ const contactFaqs = [
   },
   {
     question: 'È possibile prenotare direttamente un trattamento?',
-    answer: 'In genere è necessaria una valutazione preliminare, ma in alcuni casi è possibile programmare direttamente la procedura.',
+    answer:
+      'In genere è necessaria una valutazione preliminare, ma in alcuni casi è possibile programmare direttamente la procedura.',
     order: 2,
   },
   {
@@ -145,12 +152,14 @@ const contactFaqs = [
   },
   {
     question: 'Posso inviare foto su WhatsApp?',
-    answer: 'Sì, sono utili per un primo orientamento, ma la valutazione finale avviene solo in studio.',
+    answer:
+      'Sì, sono utili per un primo orientamento, ma la valutazione finale avviene solo in studio.',
     order: 4,
   },
   {
     question: 'Lo studio tratta anche la terapia del dolore?',
-    answer: 'Sì, si eseguono valutazioni e trattamenti per lombalgie, contratture, nevralgie e disturbi muscoloscheletrici.',
+    answer:
+      'Sì, si eseguono valutazioni e trattamenti per lombalgie, contratture, nevralgie e disturbi muscoloscheletrici.',
     order: 5,
   },
   {
@@ -173,18 +182,31 @@ const legalPages = [
   {
     title: 'Privacy e Policy (UE)',
     slug: 'privacy-e-policy-ue',
-    intro: 'Informativa sul trattamento dei dati personali degli utenti del sito, ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679.',
+    intro:
+      'Informativa sul trattamento dei dati personali degli utenti del sito, ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679.',
     content: doc(
       p(`**${DRAFT_NOTICE}**`),
       h('h2', 'Titolare del trattamento'),
-      p('[Nome e cognome / denominazione del titolare], [indirizzo], P. IVA 12164050010, email: info@dottoressazocaro.com.'),
-      p('[Indicare se è stato nominato un Responsabile della Protezione dei Dati (DPO) e i relativi contatti.]'),
+      p(
+        '[Nome e cognome / denominazione del titolare], [indirizzo], P. IVA 12164050010, email: info@dottoressazocaro.com.',
+      ),
+      p(
+        '[Indicare se è stato nominato un Responsabile della Protezione dei Dati (DPO) e i relativi contatti.]',
+      ),
       h('h2', 'Dati trattati tramite il modulo di contatto'),
-      p('Il modulo raccoglie: nome, email, telefono (facoltativo), argomento della richiesta e messaggio. I dati sono usati esclusivamente per rispondere alla richiesta.'),
-      p('Si invita a non inserire nel modulo informazioni sulla salute o dati sanitari: verranno raccolti, se necessari, solo durante la visita medica.'),
-      p('Base giuridica: [da confermare con il consulente — es. misure precontrattuali su richiesta dell’interessato, art. 6.1.b GDPR].'),
+      p(
+        'Il modulo raccoglie: nome, email, telefono (facoltativo), argomento della richiesta e messaggio. I dati sono usati esclusivamente per rispondere alla richiesta.',
+      ),
+      p(
+        'Si invita a non inserire nel modulo informazioni sulla salute o dati sanitari: verranno raccolti, se necessari, solo durante la visita medica.',
+      ),
+      p(
+        'Base giuridica: [da confermare con il consulente — es. misure precontrattuali su richiesta dell’interessato, art. 6.1.b GDPR].',
+      ),
       h('h2', 'Conservazione'),
-      p('Le richieste di contatto vengono conservate per [numero] giorni e poi cancellate automaticamente. [Confermare il periodo.]'),
+      p(
+        'Le richieste di contatto vengono conservate per [numero] giorni e poi cancellate automaticamente. [Confermare il periodo.]',
+      ),
       h('h2', 'Destinatari e fornitori'),
       ul([
         'Hosting del sito: Vercel Inc. [verificare sede, garanzie per trasferimenti extra-UE e DPA]',
@@ -193,7 +215,9 @@ const legalPages = [
         'Statistiche (solo previo consenso): [Google Analytics 4, se attivato]',
       ]),
       h('h2', 'Diritti dell’interessato'),
-      p('[Elencare i diritti previsti dagli artt. 15–22 GDPR, le modalità di esercizio e il diritto di reclamo al Garante per la protezione dei dati personali.]'),
+      p(
+        '[Elencare i diritti previsti dagli artt. 15–22 GDPR, le modalità di esercizio e il diritto di reclamo al Garante per la protezione dei dati personali.]',
+      ),
     ),
   },
   {
@@ -208,11 +232,17 @@ const legalPages = [
         '**payload-token** — solo per il personale autorizzato che accede al pannello di amministrazione. Prima parte.',
       ]),
       h('h2', 'Cookie statistici (solo con consenso)'),
-      p('[Se attivato: Google Analytics 4 tramite Google Tag Manager — elencare nomi dei cookie (_ga, _ga_*), durata, finalità, fornitore e link all’informativa di Google.] Senza il tuo consenso questi strumenti non vengono caricati.'),
+      p(
+        '[Se attivato: Google Analytics 4 tramite Google Tag Manager — elencare nomi dei cookie (_ga, _ga_*), durata, finalità, fornitore e link all’informativa di Google.] Senza il tuo consenso questi strumenti non vengono caricati.',
+      ),
       h('h2', 'Cookie di marketing (solo con consenso)'),
-      p('[Attualmente non utilizzati. Da aggiornare se verranno attivate campagne Google Ads o simili.]'),
+      p(
+        '[Attualmente non utilizzati. Da aggiornare se verranno attivate campagne Google Ads o simili.]',
+      ),
       h('h2', 'Come modificare o revocare il consenso'),
-      p('Puoi modificare o revocare il consenso in qualsiasi momento tramite il link “Preferenze cookie” presente in fondo a ogni pagina.'),
+      p(
+        'Puoi modificare o revocare il consenso in qualsiasi momento tramite il link “Preferenze cookie” presente in fondo a ogni pagina.',
+      ),
     ),
   },
   {
@@ -224,8 +254,12 @@ const legalPages = [
       p('Titolare del sito: [nome e cognome / denominazione].'),
       p('Sede: Corso Galileo Ferraris 16, 10121 Torino.'),
       p('P. IVA: 12164050010.'),
-      p('Iscrizione all’Ordine: [Ordine dei Medici Chirurghi e Odontoiatri della Provincia di Torino, n. iscrizione].'),
-      p('Le informazioni pubblicate su questo sito hanno carattere informativo e non sostituiscono la visita medica.'),
+      p(
+        'Iscrizione all’Ordine: [Ordine dei Medici Chirurghi e Odontoiatri della Provincia di Torino, n. iscrizione].',
+      ),
+      p(
+        'Le informazioni pubblicate su questo sito hanno carattere informativo e non sostituiscono la visita medica.',
+      ),
     ),
   },
   {
@@ -234,8 +268,12 @@ const legalPages = [
     intro: 'Il nostro impegno per un sito utilizzabile da tutti.',
     content: doc(
       p(`**${DRAFT_NOTICE}**`),
-      p('Questo sito è stato progettato con l’obiettivo di rispettare le Linee guida per l’accessibilità dei contenuti Web (WCAG) 2.2 livello AA: struttura semantica, navigazione da tastiera, contrasto adeguato, testi alternativi per le immagini e rispetto della preferenza di riduzione del movimento.'),
-      p('Se incontri difficoltà nell’accesso a contenuti o funzionalità, scrivici a info@dottoressazocaro.com o chiama lo studio: ti aiuteremo a ottenere le informazioni di cui hai bisogno.'),
+      p(
+        'Questo sito è stato progettato con l’obiettivo di rispettare le Linee guida per l’accessibilità dei contenuti Web (WCAG) 2.2 livello AA: struttura semantica, navigazione da tastiera, contrasto adeguato, testi alternativi per le immagini e rispetto della preferenza di riduzione del movimento.',
+      ),
+      p(
+        'Se incontri difficoltà nell’accesso a contenuti o funzionalità, scrivici a info@dottoressazocaro.com o chiama lo studio: ti aiuteremo a ottenere le informazioni di cui hai bisogno.',
+      ),
       p('[Data dell’ultima verifica: da compilare.]'),
     ),
   },
@@ -276,7 +314,11 @@ async function main() {
         ],
         navigation: [
           { label: 'Chi sono', href: '/medico-estetico-torino/' },
-          { label: 'Trattamenti', href: '/trattamenti-medicina-estetica-torino/', showTreatmentsMenu: true },
+          {
+            label: 'Trattamenti',
+            href: '/trattamenti-medicina-estetica-torino/',
+            showTreatmentsMenu: true,
+          },
           { label: 'Terapia del dolore', href: '/terapia-del-dolore/' },
           { label: 'Criolipolisi', href: '/criolipolisi/' },
           { label: 'Blog', href: '/blog-di-medicina-estetica/' },
@@ -314,12 +356,23 @@ async function main() {
         role: 'Medico Chirurgo Specialista in Anestesia e Rianimazione',
         summary:
           'Unisco competenze in Medicina Estetica, Anestesia e Terapia del Dolore per offrire un approccio clinico e scientificamente fondato a ogni trattamento, basato su una valutazione accurata e su aspettative realistiche.',
-        quote: { text: 'La medicina è l’arte di imitare le caute operazioni della natura.', author: 'Voltaire' },
+        quote: {
+          text: 'La medicina è l’arte di imitare le caute operazioni della natura.',
+          author: 'Voltaire',
+        },
         bio: doc(
-          p('Sono laureata in Medicina e Chirurgia e specializzata in Anestesia e Rianimazione, un percorso che mi ha permesso di sviluppare solide capacità nella valutazione clinica, nella gestione del paziente e nella sicurezza procedurale.'),
-          p('L’esperienza ospedaliera, attualmente svolta presso l’Ospedale Maria Vittoria di Torino, rappresenta la base del mio metodo di lavoro: precisione, controllo del rischio, attenzione ai dettagli e ascolto delle esigenze del paziente.'),
-          p('Sto ampliando la mia formazione con il Master di Medicina Estetica Agorà, con particolare attenzione alle tecniche iniettive, rigenerative e non invasive orientate al miglioramento della qualità cutanea e all’armonizzazione dei lineamenti, nel rispetto dell’anatomia individuale.'),
-          p('Il mio obiettivo è guidare ogni paziente in un percorso personalizzato, basato su una valutazione clinica accurata, indicazioni terapeutiche appropriate e aspettative realistiche. Trasparenza, sicurezza e attenzione alla persona sono i pilastri della mia pratica professionale.'),
+          p(
+            'Sono laureata in Medicina e Chirurgia e specializzata in Anestesia e Rianimazione, un percorso che mi ha permesso di sviluppare solide capacità nella valutazione clinica, nella gestione del paziente e nella sicurezza procedurale.',
+          ),
+          p(
+            'L’esperienza ospedaliera, attualmente svolta presso l’Ospedale Maria Vittoria di Torino, rappresenta la base del mio metodo di lavoro: precisione, controllo del rischio, attenzione ai dettagli e ascolto delle esigenze del paziente.',
+          ),
+          p(
+            'Sto ampliando la mia formazione con il Master di Medicina Estetica Agorà, con particolare attenzione alle tecniche iniettive, rigenerative e non invasive orientate al miglioramento della qualità cutanea e all’armonizzazione dei lineamenti, nel rispetto dell’anatomia individuale.',
+          ),
+          p(
+            'Il mio obiettivo è guidare ogni paziente in un percorso personalizzato, basato su una valutazione clinica accurata, indicazioni terapeutiche appropriate e aspettative realistiche. Trasparenza, sicurezza e attenzione alla persona sono i pilastri della mia pratica professionale.',
+          ),
         ),
         approachHeading: 'Un approccio medico, non cosmetico',
         approachPoints: [
@@ -337,14 +390,18 @@ async function main() {
           },
         ],
         firstVisit: doc(
-          p('La prima visita rappresenta una fase essenziale del percorso. Durante la consulenza vengono valutati in modo sistematico:'),
+          p(
+            'La prima visita rappresenta una fase essenziale del percorso. Durante la consulenza vengono valutati in modo sistematico:',
+          ),
           ul([
             'qualità e caratteristiche della pelle;',
             'eventuali condizioni cliniche rilevanti;',
             'obiettivi realistici e risultati ottenibili;',
             'indicazioni e controindicazioni dei trattamenti.',
           ]),
-          p('Al termine dell’incontro viene formulato un piano terapeutico personalizzato, completo di eventuali alternative, tempistiche, precauzioni e costi, in modo chiaro e comprensibile.'),
+          p(
+            'Al termine dell’incontro viene formulato un piano terapeutico personalizzato, completo di eventuali alternative, tempistiche, precauzioni e costi, in modo chiaro e comprensibile.',
+          ),
         ),
         credentials: [
           {
@@ -359,7 +416,11 @@ async function main() {
             period: '2019 – 2024',
             detail: 'Voto finale 70/70 e lode',
           },
-          { title: 'Istruttrice Corsi di Rianimazione Pediatrica', institution: 'Bologna', period: 'Maggio 2025' },
+          {
+            title: 'Istruttrice Corsi di Rianimazione Pediatrica',
+            institution: 'Bologna',
+            period: 'Maggio 2025',
+          },
           {
             title: 'Master di Medicina Estetica Agorà',
             institution: 'Scuola di Medicina Estetica, Milano',
@@ -367,7 +428,13 @@ async function main() {
             inProgress: true,
           },
         ],
-        experience: [{ role: 'Medico anestesista', organisation: 'Ospedale Maria Vittoria, Torino', period: 'Attuale' }],
+        experience: [
+          {
+            role: 'Medico anestesista',
+            organisation: 'Ospedale Maria Vittoria, Torino',
+            period: 'Attuale',
+          },
+        ],
         verifiedByDoctor: false,
         meta: {
           title: 'Medico Estetico Torino | Dott.ssa Gaia Zocaro',
@@ -382,13 +449,33 @@ async function main() {
   /* ---------------- Categories ---------------- */
   const categoryIds: Record<string, number> = {}
   for (const c of categories) {
-    const found = await payload.find({ collection: 'treatment-categories', where: { slug: { equals: c.slug } }, limit: 1, draft: true })
-    const data = { ...c, urlPlacement: c.urlPlacement ?? ('nested' as const), showInNavigation: true, _status: 'published' as const }
+    const found = await payload.find({
+      collection: 'treatment-categories',
+      where: { slug: { equals: c.slug } },
+      limit: 1,
+      draft: true,
+    })
+    const data = {
+      ...c,
+      urlPlacement: c.urlPlacement ?? ('nested' as const),
+      showInNavigation: true,
+      _status: 'published' as const,
+    }
     if (found.docs[0]) {
       categoryIds[c.slug] = found.docs[0].id
-      if (force) await payload.update({ collection: 'treatment-categories', id: found.docs[0].id, data, context: ctx })
+      if (force)
+        await payload.update({
+          collection: 'treatment-categories',
+          id: found.docs[0].id,
+          data,
+          context: ctx,
+        })
     } else {
-      const created = await payload.create({ collection: 'treatment-categories', data, context: ctx })
+      const created = await payload.create({
+        collection: 'treatment-categories',
+        data,
+        context: ctx,
+      })
       categoryIds[c.slug] = created.id
     }
   }
@@ -397,8 +484,20 @@ async function main() {
   /* ---------------- FAQs ---------------- */
   const faqIds: number[] = []
   for (const f of contactFaqs) {
-    const found = await payload.find({ collection: 'faqs', where: { question: { equals: f.question } }, limit: 1 })
-    const id = found.docs[0]?.id ?? (await payload.create({ collection: 'faqs', data: { ...f, topic: 'contatti' }, context: ctx })).id
+    const found = await payload.find({
+      collection: 'faqs',
+      where: { question: { equals: f.question } },
+      limit: 1,
+    })
+    const id =
+      found.docs[0]?.id ??
+      (
+        await payload.create({
+          collection: 'faqs',
+          data: { ...f, topic: 'contatti' },
+          context: ctx,
+        })
+      ).id
     faqIds.push(id)
   }
   log(`${contactFaqs.length} FAQs`)
@@ -417,7 +516,10 @@ async function main() {
           subheading:
             'Dott.ssa Gaia Zocaro, medico chirurgo specialista in Anestesia e Rianimazione. Trattamenti per il viso e per il corpo e percorsi di terapia del dolore, a partire da una valutazione clinica accurata.',
           primaryCta: { label: 'Richiedi una visita', href: '/contatti-medico-estetico-torino/' },
-          secondaryCta: { label: 'Scopri i trattamenti', href: '/trattamenti-medicina-estetica-torino/' },
+          secondaryCta: {
+            label: 'Scopri i trattamenti',
+            href: '/trattamenti-medicina-estetica-torino/',
+          },
           highlights: [
             { text: 'Valutazione clinica prima di ogni trattamento' },
             { text: 'Percorsi personalizzati per viso e corpo' },
@@ -427,8 +529,7 @@ async function main() {
         intro: {
           eyebrow: 'La filosofia',
           heading: 'Un approccio medico, personalizzato e attento all’armonia naturale del volto',
-          body:
-            'Lo studio propone un percorso medico-estetico costruito sulle esigenze individuali del paziente. Ogni trattamento parte da una valutazione clinica accurata, fondamentale per definire soluzioni volte a migliorare la qualità della pelle, armonizzare i lineamenti e trattare gli inestetismi di viso e corpo.\n\nL’approccio integra competenze specialistiche, esperienza in anestesia e rianimazione e una particolare attenzione all’armonia del volto, nel rispetto dei tratti distintivi di ciascuno.',
+          body: 'Lo studio propone un percorso medico-estetico costruito sulle esigenze individuali del paziente. Ogni trattamento parte da una valutazione clinica accurata, fondamentale per definire soluzioni volte a migliorare la qualità della pelle, armonizzare i lineamenti e trattare gli inestetismi di viso e corpo.\n\nL’approccio integra competenze specialistiche, esperienza in anestesia e rianimazione e una particolare attenzione all’armonia del volto, nel rispetto dei tratti distintivi di ciascuno.',
         },
         approach: {
           eyebrow: 'Il percorso',
@@ -520,20 +621,32 @@ async function main() {
       slug: 'blog-di-medicina-estetica',
       template: 'blog-index' as const,
       eyebrow: 'Approfondimenti',
-      intro: 'Articoli e approfondimenti della Dott.ssa Gaia Zocaro su medicina estetica, laser, filler, criolipolisi e terapia del dolore.',
+      intro:
+        'Articoli e approfondimenti della Dott.ssa Gaia Zocaro su medicina estetica, laser, filler, criolipolisi e terapia del dolore.',
       meta: {
         title: 'Blog di Medicina estetica | Dott.ssa Gaia Zocaro',
         description:
           'Blog di medicina estetica, laser, filler, criolipolisi e terapia del dolore della Dott.ssa Gaia Zocaro. Articoli e approfondimenti medici.',
       },
     },
-    ...legalPages.map((l) => ({ ...l, template: 'legal' as const, legalReviewed: false, showContactCta: false })),
+    ...legalPages.map((l) => ({
+      ...l,
+      template: 'legal' as const,
+      legalReviewed: false,
+      showContactCta: false,
+    })),
   ]
   for (const pg of pages) {
-    const found = await payload.find({ collection: 'pages', where: { slug: { equals: pg.slug } }, limit: 1, draft: true })
+    const found = await payload.find({
+      collection: 'pages',
+      where: { slug: { equals: pg.slug } },
+      limit: 1,
+      draft: true,
+    })
     const data = { ...pg, _status: 'published' as const }
     if (!found.docs[0]) await payload.create({ collection: 'pages', data, context: ctx })
-    else if (force) await payload.update({ collection: 'pages', id: found.docs[0].id, data, context: ctx })
+    else if (force)
+      await payload.update({ collection: 'pages', id: found.docs[0].id, data, context: ctx })
   }
   log(`${pages.length} pages`)
 

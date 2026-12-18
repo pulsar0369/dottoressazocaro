@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "npm run ci",
+  "regions": ["fra1"],
+  "crons": [{ "path": "/cron/purge-enquiries/", "schedule": "17 3 * * *" }]
+}

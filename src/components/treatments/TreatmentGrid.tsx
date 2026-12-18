@@ -1,9 +1,17 @@
 import type { Treatment } from '@/payload-types'
 import { TreatmentCard } from './TreatmentCard'
 
-export function TreatmentGrid({ treatments, headingLevel }: { treatments: Treatment[]; headingLevel?: 'h2' | 'h3' }) {
+export function TreatmentGrid({
+  treatments,
+  headingLevel,
+}: {
+  treatments: Treatment[]
+  headingLevel?: 'h2' | 'h3'
+}) {
   if (!treatments.length) {
-    return <p className="text-graphite">I trattamenti di questa sezione saranno pubblicati a breve.</p>
+    return (
+      <p className="text-graphite">I trattamenti di questa sezione saranno pubblicati a breve.</p>
+    )
   }
   return (
     <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">

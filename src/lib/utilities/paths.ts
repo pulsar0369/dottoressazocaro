@@ -18,9 +18,11 @@ export const categoryPath = (category: CategoryLike): string =>
 
 export const treatmentPath = (t: { slug?: string | null }): string => `/${t.slug}/`
 export const articlePath = (a: { slug?: string | null }): string => `/${a.slug}/`
-export const pagePath = (p: { slug?: string | null }): string => (p.slug === 'home' ? '/' : `/${p.slug}/`)
+export const pagePath = (p: { slug?: string | null }): string =>
+  p.slug === 'home' ? '/' : `/${p.slug}/`
 
-export const blogPagePath = (n: number): string => (n <= 1 ? BLOG_INDEX_PATH : `${BLOG_INDEX_PATH}page/${n}/`)
+export const blogPagePath = (n: number): string =>
+  n <= 1 ? BLOG_INDEX_PATH : `${BLOG_INDEX_PATH}page/${n}/`
 
 export const getSiteUrl = (): string =>
   (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, '')

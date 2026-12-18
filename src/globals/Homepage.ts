@@ -15,7 +15,7 @@ const ctaGroup = (name: string, label: string, defaults: { label: string; href: 
 export const Homepage: GlobalConfig = {
   slug: 'homepage',
   label: 'Homepage',
-  admin: { group: 'Contenuti', preview: () => '/next/preview?path=%2F' },
+  admin: { group: 'Contenuti', preview: () => '/next/preview/?path=%2F' },
   versions: { drafts: true, max: 25 },
   access: { read: anyone, update: isStaff },
   fields: [
@@ -34,8 +34,14 @@ export const Homepage: GlobalConfig = {
                 { name: 'heading', label: 'Titolo (H1)', type: 'text', required: true },
                 { name: 'subheading', label: 'Sottotitolo', type: 'textarea', required: true },
                 { name: 'image', label: 'Immagine', type: 'upload', relationTo: 'media' },
-                ctaGroup('primaryCta', 'Pulsante principale', { label: 'Richiedi una visita', href: '/contatti-medico-estetico-torino/' }),
-                ctaGroup('secondaryCta', 'Pulsante secondario', { label: 'Scopri i trattamenti', href: '/trattamenti-medicina-estetica-torino/' }),
+                ctaGroup('primaryCta', 'Pulsante principale', {
+                  label: 'Richiedi una visita',
+                  href: '/contatti-medico-estetico-torino/',
+                }),
+                ctaGroup('secondaryCta', 'Pulsante secondario', {
+                  label: 'Scopri i trattamenti',
+                  href: '/trattamenti-medicina-estetica-torino/',
+                }),
                 {
                   name: 'highlights',
                   label: 'Punti chiave',
@@ -114,7 +120,9 @@ export const Homepage: GlobalConfig = {
               type: 'relationship',
               relationTo: 'treatments',
               hasMany: true,
-              admin: { description: 'Se vuoto, vengono usati i trattamenti segnati "In evidenza".' },
+              admin: {
+                description: 'Se vuoto, vengono usati i trattamenti segnati "In evidenza".',
+              },
             },
             {
               name: 'faqs',

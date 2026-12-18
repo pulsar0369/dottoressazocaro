@@ -1,67 +1,111 @@
-# Payload Blank Template
+# Dott.ssa Gaia Zocaro – sito web
 
-This template comes configured with the bare minimum to get started on anything you need.
+New website for the medical-aesthetics and pain-therapy practice of Dott.ssa Gaia Zocaro (Torino), replacing the WordPress site at https://dottoressazocaro.com while keeping all of its URLs.
 
-## Quick start
+The public site is in Italian. This README and the technical docs are in English. The editors' guide is in Italian ([docs/GUIDA-CMS.md](docs/GUIDA-CMS.md)).
 
-This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
+| Document | Purpose |
+|---|---|
+| [docs/AUDIT.md](docs/AUDIT.md) | Audit of the old site, new structure, SEO strategy, architecture, open questions |
+| [docs/url-inventory.csv](docs/url-inventory.csv) | Every legacy URL and what happens to it (tested automatically) |
+| [docs/import-report.md](docs/import-report.md) | WordPress import result with phrases flagged for clinical review |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Vercel, database, media storage, migrations, domain cut-over, backups, rollback |
+| [docs/ANALYTICS.md](docs/ANALYTICS.md) | Consent, GTM/GA4 events, Search Console, Google Ads conversions |
+| [docs/LAUNCH-CHECKLIST.md](docs/LAUNCH-CHECKLIST.md) | What must be approved and verified before go-live |
+| [docs/GUIDA-CMS.md](docs/GUIDA-CMS.md) | Guida al pannello di amministrazione (italiano) |
 
-## Quick Start - local setup
+## Stack
 
-To spin up this template locally, follow these steps:
+- **Next.js 16** (App Router, React 19, TypeScript strict), ISR with on-publish revalidation
+- **Payload CMS 3** in the same app (`/admin`), **PostgreSQL** via `@payloadcms/db-postgres` (Drizzle; no Prisma)
+- **Vercel Blob** for media (`@payloadcms/storage-vercel-blob`), **Resend** for optional email notifications
+- Tailwind CSS 4, Lucide icons, Motion (subtle, reduced-motion aware), Zod
+- ESLint, Prettier, Playwright (+ axe-core) for unit, e2e, accessibility, SEO and security tests
 
-### Clone
+## Local development
 
-After you click the `Deploy` button above, you'll want to have standalone copy of this repo on your machine. If you've already cloned this repo, skip to [Development](#development).
+Requirements: Node 22.23+ (see `engines`), PostgreSQL 15+.
 
-### Development
+```bash
+cp .env.example .env          # then fill DATABASE_URL and PAYLOAD_SECRET
+npm install
+npm run dev                   # http://localhost:3000 – schema is auto-synced on a local DB
+```
 
-1. First [clone the repo](#clone) if you have not done so already
-2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `MONGODB_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
+Load content:
 
-3. `pnpm install && pnpm dev` to install dependencies and start the dev server
-4. open `http://localhost:3000` to open the app in your browser
+```bash
+npm run seed                  # site settings, navigation, categories, homepage, contact/legal page drafts
+npm run import:wordpress      # imports the old site's treatments and articles as drafts "Da revisionare"
+npm run import:wordpress -- --publish-for-local-preview   # local DB only: publish imports to preview them
+```
 
-That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
+Then open http://localhost:3000/admin and create the first user (it becomes an administrator).
 
-#### Docker (Optional)
+> Behind an HTTP proxy, Node's `fetch` needs `NODE_USE_ENV_PROXY=1` for the importer.
 
-If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
+## Scripts
 
-To do so, follow these steps:
+| Script | What it does |
+|---|---|
+| `dev` / `build` / `start` | Next.js development server, production build, production server |
+| `ci` | `payload migrate && next build` – the Vercel build command |
+| `lint`, `typecheck`, `format`, `format:check` | ESLint, `tsc --noEmit`, Prettier |
+| `generate:types`, `generate:importmap` | Regenerate `src/payload-types.ts` / admin import map after schema changes |
+| `migrate`, `migrate:create <name>` | Apply / create database migrations (`src/migrations`) |
+| `seed` | Idempotent base content; `-- --force` overwrites seeded globals |
+| `import:wordpress` | One-off WordPress import (`--overwrite` refreshes unapproved drafts) |
+| `test`, `test:unit`, `test:e2e` | Playwright: all suites / unit only / browser + HTTP suites |
 
-- Modify the `MONGODB_URL` in your `.env` file to `mongodb://127.0.0.1/<dbname>`
-- Modify the `docker-compose.yml` file's `MONGODB_URL` to match the above `<dbname>`
-- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
+## Project structure
 
-## How it works
+```
+src/
+  app/(frontend)/        public site: layout, home, catch-all [...path], treatments, blog, doctor, contact
+  app/(payload)/         Payload admin + REST API (GraphQL disabled)
+  app/cron/              protected scheduled jobs (enquiry retention)
+  app/robots.ts          robots.txt (indexing is opt-in, see below)
+  collections/, globals/ Payload schema (Italian admin labels)
+  access/, hooks/, fields/  access control, revalidation, slug uniqueness, clinical-review gate
+  components/            ui, layout, homepage, treatments, articles, templates, contact, consent, shared
+  lib/data/              server-only data access (draft-aware)
+  lib/seo/               metadata, JSON-LD, legacy redirects, indexing policy
+  lib/analytics/         consent cookie + PII-free event helper
+  migrations/            database migrations (production schema changes only through these)
+scripts/                 seed and WordPress importer
+tests/unit, tests/e2e    Playwright suites
+```
 
-The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
+### URL model
 
-### Collections
+All URLs keep the old trailing slash. Treatments, articles, standard pages and the two "root" categories (`/criolipolisi/`, `/terapia-del-dolore/`) live at `/<slug>/`, resolved by `src/app/(frontend)/[...path]`. A hook keeps slugs unique across collections. Other categories live at `/trattamenti-medicina-estetica-torino/<slug>/`. Retired WordPress URLs redirect with 301s (`src/lib/seo/legacyRedirects.ts`), and administrators can add more in the admin (*Redirect*).
 
-See the [Collections](https://payloadcms.com/docs/configuration/collections) docs for details on how to extend this functionality.
+### Content safety rules built into the CMS
 
-- #### Users (Authentication)
+- Treatments and articles cannot be **published** until *Revisione clinica* is set to **Approvato dal medico**. Imported content starts as drafts.
+- Legal pages show a visible "bozza" notice until *Revisionato da consulente legale* is ticked.
+- Media require alt text and carry an *Immagine generata con IA* flag; AI images must never depict the doctor or patients.
+- Enquiries are readable only by administrators and are purged after the retention period (Site Settings → Richieste).
 
-  Users are auth-enabled collections that have access to the admin panel.
+### Indexing policy
 
-  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/3.x/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
+Search engines are blocked (robots.txt `Disallow: /` and `noindex`) **unless** `ALLOW_INDEXING=true` is set at build time on a production deployment. Set it only on the approved live production deployment. Preview deployments can never be indexed.
 
-- #### Media
+## Testing
 
-  This is the uploads enabled collection. It features pre-configured sizes, focal point and manual resizing to help you manage your pictures.
+```bash
+npm run test:unit                         # no server needed
+npm run test:e2e                          # starts/reuses `npm run dev`; needs seeded + imported DB
+npm run build && PORT=3100 npm start &    # recommended: test the production build
+PLAYWRIGHT_BASE_URL=http://localhost:3100 npm test
+```
 
-### Docker
+Suites: legacy URL preservation (every row of `docs/url-inventory.csv`), SEO (titles, descriptions, canonicals, single H1, JSON-LD, sitemap, robots, RSS, 404), accessibility (axe WCAG 2.2 AA at 390 and 1440 px, skip link, menus, FAQ), responsive (360/390/768/1024/1440, no overflow), contact form (validation, honeypot, timing, rate limit, storage), security (headers, API access control, preview, cron, GraphQL), journeys and consent.
 
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
+- Consent tests run only against a build with an analytics ID and `EXPECT_ANALYTICS=true`.
+- Set `EXPECT_INDEXING=true` when testing a build made with `ALLOW_INDEXING=true`.
+- Contact-form tests create enquiries with `@example.test` addresses. The global teardown deletes them, on local databases only.
 
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
+## Deployment
 
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
-
-## Questions
-
-If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Nothing is deployed automatically from this repository, and the live domain must not be switched without the owner's explicit approval.

@@ -16,7 +16,7 @@ export const Treatments: CollectionConfig = {
     defaultColumns: ['title', 'category', 'clinicalReview', '_status', 'updatedAt'],
     group: 'Trattamenti',
     listSearchableFields: ['title', 'slug'],
-    preview: (doc) => `/next/preview?path=${encodeURIComponent(`/${doc.slug}/`)}`,
+    preview: (doc) => `/next/preview/?path=${encodeURIComponent(`/${doc.slug}/`)}`,
   },
   defaultSort: 'title',
   versions: { drafts: { autosave: { interval: 2000 } }, maxPerDoc: 50 },
@@ -53,9 +53,17 @@ export const Treatments: CollectionConfig = {
               type: 'textarea',
               required: true,
               maxLength: 320,
-              admin: { description: 'Mostrata nelle schede dei trattamenti. 1–2 frasi, senza promesse di risultato.' },
+              admin: {
+                description:
+                  'Mostrata nelle schede dei trattamenti. 1–2 frasi, senza promesse di risultato.',
+              },
             },
-            { name: 'featuredImage', label: 'Immagine principale', type: 'upload', relationTo: 'media' },
+            {
+              name: 'featuredImage',
+              label: 'Immagine principale',
+              type: 'upload',
+              relationTo: 'media',
+            },
             {
               name: 'body',
               label: 'Descrizione principale',
@@ -77,7 +85,13 @@ export const Treatments: CollectionConfig = {
                 { name: 'content', label: 'Contenuto', type: 'richText', required: true },
               ],
             },
-            { name: 'gallery', label: 'Immagini aggiuntive', type: 'upload', relationTo: 'media', hasMany: true },
+            {
+              name: 'gallery',
+              label: 'Immagini aggiuntive',
+              type: 'upload',
+              relationTo: 'media',
+              hasMany: true,
+            },
           ],
         },
         {
@@ -102,7 +116,8 @@ export const Treatments: CollectionConfig = {
       type: 'text',
       admin: {
         position: 'sidebar',
-        description: 'Solo se questa pagina duplica un’altra pagina. Lasciare vuoto nella maggior parte dei casi.',
+        description:
+          'Solo se questa pagina duplica un’altra pagina. Lasciare vuoto nella maggior parte dei casi.',
       },
     },
   ],

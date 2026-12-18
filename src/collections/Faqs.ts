@@ -6,7 +6,11 @@ import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate
 export const Faqs: CollectionConfig = {
   slug: 'faqs',
   labels: { singular: 'Domanda frequente', plural: 'Domande frequenti' },
-  admin: { useAsTitle: 'question', defaultColumns: ['question', 'topic', 'order'], group: 'Contenuti' },
+  admin: {
+    useAsTitle: 'question',
+    defaultColumns: ['question', 'topic', 'order'],
+    group: 'Contenuti',
+  },
   defaultSort: 'order',
   access: { read: anyone, create: isStaff, update: isStaff, delete: isStaff },
   fields: [
@@ -24,7 +28,13 @@ export const Faqs: CollectionConfig = {
       ],
       admin: { position: 'sidebar' },
     },
-    { name: 'order', label: 'Ordine', type: 'number', defaultValue: 10, admin: { position: 'sidebar' } },
+    {
+      name: 'order',
+      label: 'Ordine',
+      type: 'number',
+      defaultValue: 10,
+      admin: { position: 'sidebar' },
+    },
   ],
   hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
 }

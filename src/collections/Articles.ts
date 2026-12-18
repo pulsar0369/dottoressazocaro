@@ -16,7 +16,7 @@ export const Articles: CollectionConfig = {
     defaultColumns: ['title', 'publishedAt', 'clinicalReview', '_status'],
     group: 'Contenuti',
     listSearchableFields: ['title', 'slug'],
-    preview: (doc) => `/next/preview?path=${encodeURIComponent(`/${doc.slug}/`)}`,
+    preview: (doc) => `/next/preview/?path=${encodeURIComponent(`/${doc.slug}/`)}`,
   },
   defaultSort: '-publishedAt',
   versions: { drafts: { autosave: { interval: 2000 } }, maxPerDoc: 50 },
@@ -30,7 +30,10 @@ export const Articles: CollectionConfig = {
       type: 'date',
       required: true,
       defaultValue: () => new Date().toISOString(),
-      admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime', displayFormat: 'dd/MM/yyyy' } },
+      admin: {
+        position: 'sidebar',
+        date: { pickerAppearance: 'dayAndTime', displayFormat: 'dd/MM/yyyy' },
+      },
     },
     {
       name: 'authorName',

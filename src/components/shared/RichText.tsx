@@ -35,7 +35,9 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
           sizes="(min-width: 768px) 44rem, 100vw"
           className="h-auto w-full"
         />
-        {media.caption ? <figcaption className="mt-3 text-sm text-stone">{media.caption}</figcaption> : null}
+        {media.caption ? (
+          <figcaption className="text-stone mt-3 text-sm">{media.caption}</figcaption>
+        ) : null}
       </figure>
     )
   },
@@ -46,5 +48,11 @@ type Props = { data?: SerializedEditorState | Record<string, unknown> | null; cl
 /** Renders Lexical rich text from the CMS with the site's typography. */
 export function RichText({ data, className }: Props) {
   if (!data || !(data as SerializedEditorState).root?.children?.length) return null
-  return <LexicalRichText data={data as SerializedEditorState} converters={converters} className={cn('prose-zocaro', className)} />
+  return (
+    <LexicalRichText
+      data={data as SerializedEditorState}
+      converters={converters}
+      className={cn('prose-zocaro', className)}
+    />
+  )
 }

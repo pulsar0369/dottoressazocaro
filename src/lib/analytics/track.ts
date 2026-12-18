@@ -26,7 +26,8 @@ export function track(event: AnalyticsEvent, params: Params = {}): void {
   if (typeof window === 'undefined' || !window.__zocaroStatisticsConsent) return
   const safe: Params = {}
   for (const [k, v] of Object.entries(params)) {
-    if (ALLOWED_PARAM.test(k) && v !== undefined) safe[k] = typeof v === 'string' ? v.slice(0, 100) : v
+    if (ALLOWED_PARAM.test(k) && v !== undefined)
+      safe[k] = typeof v === 'string' ? v.slice(0, 100) : v
   }
   window.dataLayer = window.dataLayer || []
   window.dataLayer.push({ event, ...safe })

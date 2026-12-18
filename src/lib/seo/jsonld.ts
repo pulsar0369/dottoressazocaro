@@ -9,7 +9,8 @@ const CLINIC_ID = () => `${getSiteUrl()}/#studio`
 const PHYSICIAN_ID = () => `${getSiteUrl()}/#medico`
 const WEBSITE_ID = () => `${getSiteUrl()}/#website`
 
-const img = (m?: number | Media | null) => (m && typeof m === 'object' && m.url ? absoluteUrl(m.url) : undefined)
+const img = (m?: number | Media | null) =>
+  m && typeof m === 'object' && m.url ? absoluteUrl(m.url) : undefined
 
 const postalAddress = (s: SiteSetting) => ({
   '@type': 'PostalAddress',
@@ -21,9 +22,14 @@ const postalAddress = (s: SiteSetting) => ({
 })
 
 const clean = <T extends Record<string, unknown>>(o: T): T =>
-  Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== '')) as T
+  Object.fromEntries(
+    Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== ''),
+  ) as T
 
-export function siteJsonLd(s: SiteSetting, doctor?: Pick<DoctorProfile, 'name' | 'portrait'> | null) {
+export function siteJsonLd(
+  s: SiteSetting,
+  doctor?: Pick<DoctorProfile, 'name' | 'portrait'> | null,
+) {
   const sameAs = (s.socialLinks ?? []).map((l) => l.url)
   const hasGeo = typeof s.geo?.latitude === 'number' && typeof s.geo?.longitude === 'number'
   return [
@@ -45,7 +51,9 @@ export function siteJsonLd(s: SiteSetting, doctor?: Pick<DoctorProfile, 'name' |
       telephone: s.phone,
       email: s.email || undefined,
       address: postalAddress(s),
-      geo: hasGeo ? { '@type': 'GeoCoordinates', latitude: s.geo!.latitude, longitude: s.geo!.longitude } : undefined,
+      geo: hasGeo
+        ? { '@type': 'GeoCoordinates', latitude: s.geo!.latitude, longitude: s.geo!.longitude }
+        : undefined,
       hasMap: s.mapsUrl || undefined,
       areaServed: s.serviceArea ? { '@type': 'City', name: s.serviceArea } : undefined,
       logo: img(s.logo),
@@ -88,7 +96,10 @@ export function treatmentJsonLd(t: Treatment, path: string) {
     isPartOf: { '@id': WEBSITE_ID() },
     about: { '@type': 'MedicalProcedure', name: t.title },
     image: img(t.featuredImage),
-    lastReviewed: t.clinicalReview === 'approved' && t.clinicalReviewedAt ? t.clinicalReviewedAt.slice(0, 10) : undefined,
+    lastReviewed:
+      t.clinicalReview === 'approved' && t.clinicalReviewedAt
+        ? t.clinicalReviewedAt.slice(0, 10)
+        : undefined,
     reviewedBy: t.clinicalReview === 'approved' ? { '@id': PHYSICIAN_ID() } : undefined,
     dateModified: t.updatedAt,
   })
@@ -107,7 +118,11 @@ export function articleJsonLd(a: Article, path: string) {
     datePublished: a.publishedAt,
     dateModified: a.updatedAt,
     image: img(a.featuredImage),
-    author: { '@type': 'Person', name: a.authorName || 'Dott.ssa Gaia Zocaro', url: absoluteUrl(DOCTOR_PATH) },
+    author: {
+      '@type': 'Person',
+      name: a.authorName || 'Dott.ssa Gaia Zocaro',
+      url: absoluteUrl(DOCTOR_PATH),
+    },
     publisher: { '@id': CLINIC_ID() },
   })
 }

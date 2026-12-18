@@ -15,7 +15,13 @@ import { Container } from '@/components/ui/Container'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { getCategories, getDoctorProfile, getHomepage, getSiteSettings, getTreatments } from '@/lib/data'
+import {
+  getCategories,
+  getDoctorProfile,
+  getHomepage,
+  getSiteSettings,
+  getTreatments,
+} from '@/lib/data'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { TREATMENTS_INDEX_PATH } from '@/lib/utilities/paths'
 import type { Faq, Treatment, TreatmentCategory } from '@/payload-types'
@@ -49,11 +55,17 @@ export default async function HomePage() {
   const featuredCategories = objects<TreatmentCategory>(home.featuredCategories)
   const shownCategories = featuredCategories.length ? featuredCategories : categories
 
-  const pickedTreatments = objects<Treatment>(home.featuredTreatments).filter((t) => t._status !== 'draft')
-  const featured = (pickedTreatments.length ? pickedTreatments : allTreatments.filter((t) => t.featured)).slice(0, 6)
+  const pickedTreatments = objects<Treatment>(home.featuredTreatments).filter(
+    (t) => t._status !== 'draft',
+  )
+  const featured = (
+    pickedTreatments.length ? pickedTreatments : allTreatments.filter((t) => t.featured)
+  ).slice(0, 6)
 
   const countFor = (id: number) =>
-    allTreatments.filter((t) => (typeof t.category === 'object' ? t.category?.id : t.category) === id).length
+    allTreatments.filter(
+      (t) => (typeof t.category === 'object' ? t.category?.id : t.category) === id,
+    ).length
 
   const faqs = objects<Faq>(home.faqs)
 
@@ -62,10 +74,16 @@ export default async function HomePage() {
       <Hero hero={home.hero} settings={settings} />
 
       {home.intro?.heading ? (
-        <Section spacing="compact" labelledBy="intro-title" className="border-t border-sand">
+        <Section spacing="compact" labelledBy="intro-title" className="border-sand border-t">
           <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-            <SectionHeading id="intro-title" eyebrow={home.intro.eyebrow} title={home.intro.heading} />
-            <p className="self-end text-lead whitespace-pre-line text-graphite">{home.intro.body}</p>
+            <SectionHeading
+              id="intro-title"
+              eyebrow={home.intro.eyebrow}
+              title={home.intro.heading}
+            />
+            <p className="text-lead text-graphite self-end whitespace-pre-line">
+              {home.intro.body}
+            </p>
           </Container>
         </Section>
       ) : null}
@@ -102,7 +120,11 @@ export default async function HomePage() {
       {featured.length ? (
         <Section labelledBy="featured-title">
           <Container>
-            <SectionHeading id="featured-title" eyebrow="In evidenza" title="Trattamenti selezionati" />
+            <SectionHeading
+              id="featured-title"
+              eyebrow="In evidenza"
+              title="Trattamenti selezionati"
+            />
             <div className="mt-12">
               <TreatmentGrid treatments={featured} />
             </div>

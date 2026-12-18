@@ -10,24 +10,28 @@ import type { NavData } from './types'
 
 export function Header({ nav }: { nav: NavData }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-sand/80 bg-ivory/95 backdrop-blur supports-[backdrop-filter]:bg-ivory/85">
+    <header className="border-sand/80 bg-ivory/95 supports-[backdrop-filter]:bg-ivory/85 sticky top-0 z-40 border-b backdrop-blur">
       <Container className="flex h-20 items-center justify-between gap-6">
         <Brand name={nav.brand.name} tagline={nav.brand.tagline} />
-        <DesktopNav items={nav.items} categories={nav.categories} treatmentsHref={TREATMENTS_INDEX_PATH} />
+        <DesktopNav
+          items={nav.items}
+          categories={nav.categories}
+          treatmentsHref={TREATMENTS_INDEX_PATH}
+        />
         <div className="flex items-center gap-2">
           {nav.phone ? (
             <a
               href={nav.phone.href}
-              className="hidden items-center gap-2 px-3 text-sm text-graphite hover:text-charcoal xl:inline-flex"
+              className="text-graphite hover:text-charcoal hidden items-center gap-2 px-3 text-sm whitespace-nowrap 2xl:inline-flex"
             >
-              <Phone aria-hidden className="size-4 text-taupe" />
+              <Phone aria-hidden className="text-taupe size-4" />
               <span>{nav.phone.display}</span>
             </a>
           ) : null}
           <div className="hidden sm:block">
             <Link
               href={nav.cta.href}
-              className={buttonClasses('primary', 'sm')}
+              className={buttonClasses('primary', 'sm', 'whitespace-nowrap')}
               data-track="appointment_cta_click"
               data-track-label="header"
             >

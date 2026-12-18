@@ -8,10 +8,21 @@ const ID_PATTERN = /^(GTM-[A-Z0-9]+|G-[A-Z0-9]+)$/
  * Injects Google Tag Manager (preferred) or GA4 only after consent, with
  * Google Consent Mode v2 signals matching the visitor's choice.
  */
-export function loadAnalytics({ gtmId, gaId, consent }: { gtmId?: string; gaId?: string; consent: ConsentState }) {
+export function loadAnalytics({
+  gtmId,
+  gaId,
+  consent,
+}: {
+  gtmId?: string
+  gaId?: string
+  consent: ConsentState
+}) {
   window.dataLayer = window.dataLayer || []
-  // eslint-disable-next-line prefer-rest-params
-  const gtag = function gtag(..._args: unknown[]) { window.dataLayer!.push(arguments) }
+  const gtag = function gtag(..._args: unknown[]) {
+    // gtag.js requires the original Arguments object, not an array.
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer!.push(arguments)
+  }
 
   const consentSignals = {
     analytics_storage: consent.statistics ? 'granted' : 'denied',

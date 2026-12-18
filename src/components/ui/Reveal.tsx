@@ -7,7 +7,15 @@ import type { ReactNode } from 'react'
  * Subtle fade-up when content scrolls into view. Used only below the fold
  * (never on the LCP element) and disabled for prefers-reduced-motion.
  */
-export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
+export function Reveal({
+  children,
+  delay = 0,
+  className,
+}: {
+  children: ReactNode
+  delay?: number
+  className?: string
+}) {
   const reduce = useReducedMotion()
   if (reduce) return <div className={className}>{children}</div>
   return (

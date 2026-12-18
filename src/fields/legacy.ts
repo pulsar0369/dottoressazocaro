@@ -6,5 +6,9 @@ export const legacyIdField: Field = {
   label: 'ID WordPress originale',
   type: 'number',
   index: true,
-  admin: { position: 'sidebar', readOnly: true, condition: (data) => Boolean(data?.legacyWordPressId) },
+  admin: {
+    position: 'sidebar',
+    readOnly: true,
+    condition: (data) => Boolean(data?.legacyWordPressId),
+  },
 }

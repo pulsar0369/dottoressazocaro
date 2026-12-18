@@ -7,8 +7,9 @@ export const DoctorProfile: GlobalConfig = {
   label: 'Profilo del medico',
   admin: {
     group: 'Impostazioni',
-    description: 'Contenuti della pagina /medico-estetico-torino/. Titoli e qualifiche devono essere verificati dal medico.',
-    preview: () => '/next/preview?path=%2Fmedico-estetico-torino%2F',
+    description:
+      'Contenuti della pagina /medico-estetico-torino/. Titoli e qualifiche devono essere verificati dal medico.',
+    preview: () => '/next/preview/?path=%2Fmedico-estetico-torino%2F',
   },
   versions: { drafts: true, max: 25 },
   access: { read: anyone, update: isStaff },
@@ -27,9 +28,17 @@ export const DoctorProfile: GlobalConfig = {
               label: 'Ritratto professionale',
               type: 'upload',
               relationTo: 'media',
-              admin: { description: 'Solo fotografie reali del medico (mai immagini generate con IA).' },
+              admin: {
+                description: 'Solo fotografie reali del medico (mai immagini generate con IA).',
+              },
             },
-            { name: 'summary', label: 'Presentazione breve', type: 'textarea', required: true, admin: { description: 'Usata anche in homepage.' } },
+            {
+              name: 'summary',
+              label: 'Presentazione breve',
+              type: 'textarea',
+              required: true,
+              admin: { description: 'Usata anche in homepage.' },
+            },
             { name: 'bio', label: 'Biografia', type: 'richText' },
             {
               name: 'quote',
@@ -75,7 +84,10 @@ export const DoctorProfile: GlobalConfig = {
                   name: 'inProgress',
                   label: 'In corso',
                   type: 'checkbox',
-                  admin: { description: 'Mostra l’etichetta "in corso" per non presentarlo come titolo già conseguito.' },
+                  admin: {
+                    description:
+                      'Mostra l’etichetta "in corso" per non presentarlo come titolo già conseguito.',
+                  },
                 },
               ],
             },
@@ -93,7 +105,10 @@ export const DoctorProfile: GlobalConfig = {
               name: 'verifiedByDoctor',
               label: 'Informazioni verificate dal medico',
               type: 'checkbox',
-              admin: { description: 'Promemoria interno: spuntare dopo la verifica di titoli ed esperienze.' },
+              admin: {
+                description:
+                  'Promemoria interno: spuntare dopo la verifica di titoli ed esperienze.',
+              },
             },
           ],
         },

@@ -20,22 +20,28 @@ export function DoctorIntro({ doctor }: { doctor: DoctorProfile }) {
         />
         <div>
           <p className="eyebrow">Il medico</p>
-          <h2 id="doctor-title" className="mt-4 text-h2">
+          <h2 id="doctor-title" className="text-h2 mt-4">
             {doctor.name}
           </h2>
-          <p className="mt-2 font-serif text-xl text-taupe-deep italic">{doctor.role}</p>
-          <p className="mt-6 text-lead text-graphite">{doctor.summary}</p>
+          <p className="text-taupe-deep mt-2 font-serif text-xl italic">{doctor.role}</p>
+          <p className="text-lead text-graphite mt-6">{doctor.summary}</p>
           {credentials.length ? (
-            <ul className="mt-8 space-y-4 border-t border-linen/70 pt-8">
+            <ul className="border-linen/70 mt-8 space-y-4 border-t pt-8">
               {credentials.map((c) => (
                 <li key={c.id ?? c.title} className="flex gap-4">
-                  <GraduationCap aria-hidden className="mt-1 size-5 shrink-0 text-taupe" />
+                  <GraduationCap aria-hidden className="text-taupe mt-1 size-5 shrink-0" />
                   <div>
-                    <p className="font-medium text-charcoal">
+                    <p className="text-charcoal font-medium">
                       {c.title}
-                      {c.inProgress ? <span className="ml-2 text-xs font-normal tracking-wide text-stone uppercase">in corso</span> : null}
+                      {c.inProgress ? (
+                        <span className="text-stone ml-2 text-xs font-normal tracking-wide uppercase">
+                          in corso
+                        </span>
+                      ) : null}
                     </p>
-                    <p className="text-sm text-stone">{[c.institution, c.period].filter(Boolean).join(' · ')}</p>
+                    <p className="text-stone text-sm">
+                      {[c.institution, c.period].filter(Boolean).join(' · ')}
+                    </p>
                   </div>
                 </li>
               ))}

@@ -83,5 +83,5 @@ https://dottoressazocaro.com/services/carbossiterapia/,legacy,,,,,301 -> /tratta
 https://dottoressazocaro.com/services/trattamenti-iniettabili/,legacy,,,,,301 -> /trattamenti-medicina-estetica-torino/trattamenti-iniettabili/ (existing redirect)
 https://dottoressazocaro.com/home-2/,legacy,,,,,301 -> /
 https://dottoressazocaro.com/category/senza-categoria/,legacy,,,,,301 -> /blog-di-medicina-estetica/
-https://dottoressazocaro.com/feed/,legacy,,,,,preserve (RSS of articles)
-https://dottoressazocaro.com/blog-di-medicina-estetica/page/2..7/,legacy,,,,,preserve (pagination)
+https://dottoressazocaro.com/feed/,legacy,,,,,301 -> /feed.xml (RSS moved; same article feed)
+https://dottoressazocaro.com/blog-di-medicina-estetica/page/2..7/,legacy,,,,,preserve while the page exists; beyond the last page 308 -> /blog-di-medicina-estetica/

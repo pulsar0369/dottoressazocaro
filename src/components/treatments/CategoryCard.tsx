@@ -3,15 +3,27 @@ import { ArrowRight } from 'lucide-react'
 import type { TreatmentCategory } from '@/payload-types'
 import { categoryPath } from '@/lib/utilities/paths'
 
-export function CategoryCard({ category, index, count }: { category: TreatmentCategory; index?: number; count?: number }) {
+export function CategoryCard({
+  category,
+  index,
+  count,
+}: {
+  category: TreatmentCategory
+  index?: number
+  count?: number
+}) {
   return (
-    <article className="group relative flex h-full flex-col border-t border-charcoal/20 pt-6">
+    <article className="group border-charcoal/20 relative flex h-full flex-col border-t pt-6">
       <div className="flex items-baseline justify-between gap-4">
         {typeof index === 'number' ? (
-          <span className="font-serif text-lg text-taupe-deep italic">{String(index + 1).padStart(2, '0')}</span>
+          <span className="text-taupe-deep font-serif text-lg italic">
+            {String(index + 1).padStart(2, '0')}
+          </span>
         ) : null}
         {typeof count === 'number' && count > 0 ? (
-          <span className="text-xs tracking-wide text-stone">{count === 1 ? '1 trattamento' : `${count} trattamenti`}</span>
+          <span className="text-stone text-xs tracking-wide">
+            {count === 1 ? '1 trattamento' : `${count} trattamenti`}
+          </span>
         ) : null}
       </div>
       <h3 className="mt-4 font-serif text-[1.8rem] leading-tight">
@@ -19,9 +31,10 @@ export function CategoryCard({ category, index, count }: { category: TreatmentCa
           {category.name}
         </Link>
       </h3>
-      <p className="mt-3 text-[0.97rem] text-graphite">{category.shortDescription}</p>
-      <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-medium text-taupe-deep">
-        Esplora <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+      <p className="text-graphite mt-3 text-[0.97rem]">{category.shortDescription}</p>
+      <span className="text-taupe-deep mt-auto inline-flex items-center gap-2 pt-5 text-sm font-medium">
+        Esplora{' '}
+        <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
       </span>
     </article>
   )

@@ -12,15 +12,31 @@ type Props = {
   tone?: 'light' | 'dark'
 }
 
-export function SectionHeading({ eyebrow, title, intro, id, align = 'left', as: Tag = 'h2', className, tone = 'light' }: Props) {
+export function SectionHeading({
+  eyebrow,
+  title,
+  intro,
+  id,
+  align = 'left',
+  as: Tag = 'h2',
+  className,
+  tone = 'light',
+}: Props) {
   return (
     <div className={cn('max-w-2xl', align === 'center' && 'mx-auto text-center', className)}>
-      {eyebrow ? <p className={cn('eyebrow mb-4', tone === 'dark' && 'text-sand')}>{eyebrow}</p> : null}
-      <Tag id={id} className={cn(Tag === 'h1' ? 'text-h1' : 'text-h2', tone === 'dark' && 'text-ivory')}>
+      {eyebrow ? (
+        <p className={cn('eyebrow mb-4', tone === 'dark' && 'text-sand')}>{eyebrow}</p>
+      ) : null}
+      <Tag
+        id={id}
+        className={cn(Tag === 'h1' ? 'text-h1' : 'text-h2', tone === 'dark' && 'text-ivory')}
+      >
         {title}
       </Tag>
       {intro ? (
-        <div className={cn('mt-5 text-lead', tone === 'dark' ? 'text-sand' : 'text-graphite')}>{intro}</div>
+        <div className={cn('text-lead mt-5', tone === 'dark' ? 'text-sand' : 'text-graphite')}>
+          {intro}
+        </div>
       ) : null}
     </div>
   )

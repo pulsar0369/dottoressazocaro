@@ -27,8 +27,19 @@ export const Enquiries: CollectionConfig = {
     { name: 'name', label: 'Nome', type: 'text', required: true, admin: { readOnly: true } },
     { name: 'email', label: 'Email', type: 'email', required: true, admin: { readOnly: true } },
     { name: 'phone', label: 'Telefono', type: 'text', admin: { readOnly: true } },
-    { name: 'treatmentInterest', label: 'Argomento / trattamento', type: 'text', admin: { readOnly: true } },
-    { name: 'message', label: 'Messaggio', type: 'textarea', required: true, admin: { readOnly: true } },
+    {
+      name: 'treatmentInterest',
+      label: 'Argomento / trattamento',
+      type: 'text',
+      admin: { readOnly: true },
+    },
+    {
+      name: 'message',
+      label: 'Messaggio',
+      type: 'textarea',
+      required: true,
+      admin: { readOnly: true },
+    },
     {
       name: 'privacyAcceptedAt',
       label: 'Presa visione informativa privacy',

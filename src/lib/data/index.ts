@@ -149,7 +149,14 @@ export const getArticles = cache(async (page = 1, limit = ARTICLES_PER_PAGE) => 
     page,
     limit,
     depth: 1,
-    select: { title: true, slug: true, excerpt: true, featuredImage: true, publishedAt: true, updatedAt: true },
+    select: {
+      title: true,
+      slug: true,
+      excerpt: true,
+      featuredImage: true,
+      publishedAt: true,
+      updatedAt: true,
+    },
     ...opts,
   })
 })
@@ -211,30 +218,34 @@ export const getFaqs = cache(async (topic: Faq['topic']): Promise<Faq[]> => {
   return res.docs
 })
 
-export const findRedirect = cache(async (path: string): Promise<{ to: string; permanent: boolean } | null> => {
-  const payload = await getPayloadClient()
-  const candidates = Array.from(new Set([path, path.replace(/\/$/, ''), `${path.replace(/\/$/, '')}/`]))
-  const res = await payload.find({
-    collection: 'redirects',
-    where: { from: { in: candidates } },
-    limit: 1,
-    depth: 1,
-  })
-  const r: Redirect | undefined = res.docs[0]
-  if (!r) return null
-  let to: string | null = null
-  if (r.to?.type === 'custom' && r.to.url) to = r.to.url
-  if (r.to?.type === 'reference' && r.to.reference && typeof r.to.reference.value === 'object') {
-    const { relationTo, value } = r.to.reference
-    to =
-      relationTo === 'articles'
-        ? articlePath(value as Article)
-        : relationTo === 'pages'
-          ? pagePath(value as Page)
-          : treatmentPath(value as Treatment)
-  }
-  return to ? { to, permanent: r.type === '301' } : null
-})
+export const findRedirect = cache(
+  async (path: string): Promise<{ to: string; permanent: boolean } | null> => {
+    const payload = await getPayloadClient()
+    const candidates = Array.from(
+      new Set([path, path.replace(/\/$/, ''), `${path.replace(/\/$/, '')}/`]),
+    )
+    const res = await payload.find({
+      collection: 'redirects',
+      where: { from: { in: candidates } },
+      limit: 1,
+      depth: 1,
+    })
+    const r: Redirect | undefined = res.docs[0]
+    if (!r) return null
+    let to: string | null = null
+    if (r.to?.type === 'custom' && r.to.url) to = r.to.url
+    if (r.to?.type === 'reference' && r.to.reference && typeof r.to.reference.value === 'object') {
+      const { relationTo, value } = r.to.reference
+      to =
+        relationTo === 'articles'
+          ? articlePath(value as Article)
+          : relationTo === 'pages'
+            ? pagePath(value as Page)
+            : treatmentPath(value as Treatment)
+    }
+    return to ? { to, permanent: r.type === '301' } : null
+  },
+)
 
 /* -------------------------------------------------------------------------- */
 /* Root slug resolution                                                        */
@@ -249,7 +260,8 @@ export type RootDocument =
 /** Resolves `/{slug}/` in the same order the URL uniqueness hook protects. */
 export const resolveRootSlug = cache(async (slug: string): Promise<RootDocument | null> => {
   const page = await getPageBySlug(slug)
-  if (page && (page.template === 'standard' || page.template === 'legal')) return { kind: 'page', doc: page }
+  if (page && (page.template === 'standard' || page.template === 'legal'))
+    return { kind: 'page', doc: page }
   const category = await getCategoryBySlug(slug, 'root')
   if (category) return { kind: 'category', doc: category }
   const treatment = await getTreatmentBySlug(slug)
@@ -264,14 +276,26 @@ export const getAllPublicPaths = async () => {
   const payload = await getPayloadClient()
   const common = { where: published, pagination: false as const, depth: 0, overrideAccess: false }
   const [pages, categories, treatments, articles] = await Promise.all([
-    payload.find({ collection: 'pages', ...common, select: { slug: true, template: true, updatedAt: true, meta: true } }),
+    payload.find({
+      collection: 'pages',
+      ...common,
+      select: { slug: true, template: true, updatedAt: true, meta: true },
+    }),
     payload.find({
       collection: 'treatment-categories',
       ...common,
       select: { slug: true, urlPlacement: true, updatedAt: true },
     }),
-    payload.find({ collection: 'treatments', ...common, select: { slug: true, updatedAt: true, meta: true } }),
-    payload.find({ collection: 'articles', ...common, select: { slug: true, updatedAt: true, meta: true } }),
+    payload.find({
+      collection: 'treatments',
+      ...common,
+      select: { slug: true, updatedAt: true, meta: true },
+    }),
+    payload.find({
+      collection: 'articles',
+      ...common,
+      select: { slug: true, updatedAt: true, meta: true },
+    }),
   ])
   return {
     pages: pages.docs as Page[],

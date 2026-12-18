@@ -1,7 +1,12 @@
 import type { ElementType, ReactNode } from 'react'
 import { cn } from '@/lib/utilities/cn'
 
-type Props = { children: ReactNode; className?: string; size?: 'page' | 'prose' | 'wide'; as?: ElementType }
+type Props = {
+  children: ReactNode
+  className?: string
+  size?: 'page' | 'prose' | 'wide'
+  as?: ElementType
+}
 
 export function Container({ children, className, size = 'page', as: Tag = 'div' }: Props) {
   return (
