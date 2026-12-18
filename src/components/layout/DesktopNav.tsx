@@ -60,7 +60,7 @@ export function DesktopNav({
                   aria-controls={panelId}
                   aria-label={`Apri il sottomenu ${item.label}`}
                   onClick={() => setOpen((v) => !v)}
-                  className="text-graphite hover:text-charcoal rounded-full p-1.5"
+                  className="text-ink-soft hover:text-ink rounded-full p-1.5"
                 >
                   <ChevronDown
                     aria-hidden
@@ -71,18 +71,18 @@ export function DesktopNav({
               <div
                 id={panelId}
                 hidden={!open}
-                className="border-sand bg-ivory absolute top-full left-1/2 z-50 mt-4 w-[min(44rem,90vw)] -translate-x-1/2 border p-6 shadow-[0_24px_60px_-24px_rgba(42,38,36,0.25)]"
+                className="border-line bg-surface absolute top-full left-1/2 z-50 mt-4 w-[min(44rem,90vw)] -translate-x-1/2 border p-6 shadow-[0_24px_60px_-24px_rgba(42,38,36,0.25)]"
               >
                 <ul className="grid grid-cols-2 gap-x-6 gap-y-1">
                   {categories.map((c) => (
                     <li key={c.href}>
                       <Link
                         href={c.href}
-                        className="group hover:bg-cream block rounded-sm p-3 transition-colors"
+                        className="group hover:bg-tint block rounded-sm p-3 transition-colors"
                         aria-current={pathname === c.href ? 'page' : undefined}
                       >
-                        <span className="text-charcoal block font-serif text-xl">{c.name}</span>
-                        <span className="text-stone mt-1 line-clamp-2 block text-sm">
+                        <span className="text-ink font-display block text-xl">{c.name}</span>
+                        <span className="text-muted mt-1 line-clamp-2 block text-sm">
                           {c.description}
                         </span>
                       </Link>
@@ -91,7 +91,7 @@ export function DesktopNav({
                 </ul>
                 <Link
                   href={treatmentsHref}
-                  className="border-sand text-taupe-deep hover:text-charcoal mt-4 flex items-center gap-2 border-t px-3 pt-4 text-sm font-medium"
+                  className="border-line text-accent-deep hover:text-ink mt-4 flex items-center gap-2 border-t px-3 pt-4 text-sm font-medium"
                 >
                   Tutti i trattamenti <ArrowRight aria-hidden className="size-4" />
                 </Link>
@@ -115,5 +115,5 @@ export function DesktopNav({
 }
 
 const navLink =
-  'inline-flex min-h-11 items-center whitespace-nowrap px-2.5 text-[0.92rem] text-graphite transition-colors hover:text-charcoal'
-const navActive = 'text-charcoal underline decoration-taupe decoration-1 underline-offset-[10px]'
+  'inline-flex min-h-11 items-center whitespace-nowrap px-2.5 text-[0.92rem] text-ink-soft transition-colors hover:text-ink'
+const navActive = 'text-ink underline decoration-accent decoration-1 underline-offset-[10px]'

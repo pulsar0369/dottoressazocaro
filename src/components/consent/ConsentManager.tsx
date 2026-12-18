@@ -88,24 +88,24 @@ export function ConsentManager({ gtmId, gaId }: Props) {
       {showBanner ? (
         <section
           aria-label="Informativa sui cookie"
-          className="border-sand bg-ivory fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-3xl border p-5 shadow-[0_24px_60px_-20px_rgba(42,38,36,0.35)] sm:bottom-5 sm:p-6"
+          className="border-line bg-surface fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-3xl border p-5 shadow-[0_24px_60px_-20px_rgba(42,38,36,0.35)] sm:bottom-5 sm:p-6"
         >
           <button
             type="button"
             onClick={() => save(false, false)}
-            className="text-stone hover:bg-cream absolute top-2 right-2 inline-flex size-10 items-center justify-center rounded-full"
+            className="text-muted hover:bg-tint absolute top-2 right-2 inline-flex size-10 items-center justify-center rounded-full"
             aria-label="Chiudi e rifiuta i cookie non necessari"
           >
             <X aria-hidden className="size-5" />
           </button>
-          <h2 className="pr-10 font-serif text-xl sm:text-2xl">Rispettiamo la tua privacy</h2>
-          <p className="text-graphite mt-2 text-sm sm:text-[0.95rem]">
+          <h2 className="font-display pr-10 text-xl sm:text-2xl">Rispettiamo la tua privacy</h2>
+          <p className="text-ink-soft mt-2 text-sm sm:text-[0.95rem]">
             Usiamo cookie tecnici necessari al funzionamento del sito.
             {analyticsConfigured
               ? ' Con il tuo consenso useremmo anche cookie statistici per capire come migliorare il sito.'
               : ' Al momento non utilizziamo cookie statistici o di profilazione.'}{' '}
             Puoi cambiare idea in qualsiasi momento da “Preferenze cookie” in fondo alla pagina.{' '}
-            <Link href={COOKIE_POLICY_PATH} className="link-underline text-charcoal">
+            <Link href={COOKIE_POLICY_PATH} className="link-underline text-ink">
               Cookie policy
             </Link>
           </p>
@@ -139,7 +139,7 @@ export function ConsentManager({ gtmId, gaId }: Props) {
         ref={dialogRef}
         onClose={() => setPrefsOpen(false)}
         aria-labelledby="consent-title"
-        className="bg-ivory text-charcoal backdrop:bg-charcoal/50 m-auto w-[min(36rem,calc(100%-2rem))] p-0"
+        className="bg-surface text-ink backdrop:bg-ink/50 m-auto w-[min(36rem,calc(100%-2rem))] p-0"
       >
         {prefsOpen ? (
           <PreferencesForm
@@ -175,14 +175,14 @@ function PreferencesForm({
         onSave(statistics, marketing)
       }}
     >
-      <h2 id="consent-title" className="font-serif text-[1.9rem]">
+      <h2 id="consent-title" className="font-display text-[1.9rem]">
         Preferenze cookie
       </h2>
-      <p className="text-graphite mt-2 text-[0.95rem]">
+      <p className="text-ink-soft mt-2 text-[0.95rem]">
         Scegli quali categorie di cookie autorizzare. I cookie necessari non possono essere
         disattivati.
       </p>
-      <fieldset className="divide-sand border-sand mt-6 divide-y border-y">
+      <fieldset className="divide-line border-line mt-6 divide-y border-y">
         <legend className="sr-only">Categorie di cookie</legend>
         <Row
           title="Necessari"
@@ -249,10 +249,10 @@ function Row({
   return (
     <div className="flex items-start justify-between gap-6 py-4">
       <div>
-        <label htmlFor={id} className="text-charcoal font-medium">
+        <label htmlFor={id} className="text-ink font-medium">
           {title}
         </label>
-        <p id={`${id}-desc`} className="text-stone mt-1 text-sm">
+        <p id={`${id}-desc`} className="text-muted mt-1 text-sm">
           {description}
         </p>
       </div>
@@ -264,7 +264,7 @@ function Row({
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange?.(e.target.checked)}
-        className="accent-espresso mt-1 size-5 shrink-0 disabled:opacity-50"
+        className="accent-primary mt-1 size-5 shrink-0 disabled:opacity-50"
       />
     </div>
   )

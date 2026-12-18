@@ -6,15 +6,16 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'light'
 type Size = 'md' | 'lg' | 'sm'
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-full font-sans font-medium tracking-wide transition-[background-color,color,border-color,transform] duration-300 ease-(--ease-soft) disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.98]'
+  'inline-flex items-center justify-center gap-2 rounded-full font-sans font-semibold transition-[background-color,color,border-color,box-shadow,transform] duration-300 ease-(--ease-soft) disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.98]'
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-espresso text-ivory hover:bg-charcoal',
+  primary:
+    'bg-linear-to-br from-primary to-accent-deep text-surface shadow-[0_10px_30px_-12px_rgb(14_74_88/0.7)] hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-12px_rgb(14_74_88/0.8)]',
   secondary:
-    'border border-charcoal/25 text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-ivory',
+    'border border-line-strong bg-white/70 text-ink backdrop-blur hover:border-primary hover:text-primary hover:-translate-y-0.5',
   ghost:
-    'text-charcoal underline decoration-taupe/50 underline-offset-[6px] hover:decoration-charcoal',
-  light: 'bg-ivory text-espresso hover:bg-cream',
+    'text-accent-deep underline decoration-accent/50 underline-offset-[6px] hover:decoration-accent-deep',
+  light: 'bg-surface text-primary hover:bg-white hover:-translate-y-0.5',
 }
 
 const sizes: Record<Size, string> = {

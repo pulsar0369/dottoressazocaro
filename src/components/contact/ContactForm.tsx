@@ -45,11 +45,11 @@ export function ContactForm({ topics }: { topics: string[] }) {
         ref={successRef}
         tabIndex={-1}
         role="status"
-        className="border-sand bg-cream/70 border p-8 focus:outline-none"
+        className="border-line bg-tint/70 border p-8 focus:outline-none"
       >
         <CheckCircle2 aria-hidden className="text-success size-8" />
         <h2 className="text-h3 mt-4">Richiesta inviata</h2>
-        <p className="text-graphite mt-3">
+        <p className="text-ink-soft mt-3">
           Grazie, abbiamo ricevuto il tuo messaggio. Ti risponderemo il prima possibile, di norma
           entro la giornata lavorativa.
         </p>
@@ -76,7 +76,7 @@ export function ContactForm({ topics }: { topics: string[] }) {
           ref={summaryRef}
           tabIndex={-1}
           role="alert"
-          className="border-danger bg-cream text-charcoal flex gap-3 border-l-2 p-4 text-sm focus:outline-none"
+          className="border-danger bg-tint text-ink flex gap-3 border-l-2 p-4 text-sm focus:outline-none"
         >
           <AlertCircle aria-hidden className="text-danger mt-0.5 size-4 shrink-0" />
           <div>
@@ -96,10 +96,10 @@ export function ContactForm({ topics }: { topics: string[] }) {
         </div>
       ) : null}
 
-      <div id={`${uid}-health`} className="bg-cream/70 text-graphite flex gap-3 p-4 text-sm">
-        <ShieldAlert aria-hidden className="text-taupe-deep mt-0.5 size-4 shrink-0" />
+      <div id={`${uid}-health`} className="bg-tint/70 text-ink-soft flex gap-3 p-4 text-sm">
+        <ShieldAlert aria-hidden className="text-accent-deep mt-0.5 size-4 shrink-0" />
         <p>
-          <strong className="text-charcoal">Non inserire dati sanitari</strong> (diagnosi, terapie,
+          <strong className="text-ink">Non inserire dati sanitari</strong> (diagnosi, terapie,
           storia clinica) in questo modulo: verranno raccolti, se necessari, durante la visita.
         </p>
       </div>
@@ -207,11 +207,11 @@ export function ContactForm({ topics }: { topics: string[] }) {
             type="checkbox"
             required
             defaultChecked={values.privacy === 'on'}
-            className="accent-espresso mt-1 size-5 shrink-0"
+            className="accent-primary mt-1 size-5 shrink-0"
           />
-          <label htmlFor={`${uid}-privacy`} className="text-graphite text-sm">
+          <label htmlFor={`${uid}-privacy`} className="text-ink-soft text-sm">
             Dichiaro di aver letto l’
-            <Link href={PRIVACY_PATH} className="link-underline text-charcoal" target="_blank">
+            <Link href={PRIVACY_PATH} className="link-underline text-ink" target="_blank">
               informativa privacy
             </Link>{' '}
             e acconsento al trattamento dei miei dati per ricevere una risposta alla richiesta.{' '}
@@ -228,7 +228,7 @@ export function ContactForm({ topics }: { topics: string[] }) {
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-stone text-xs">
+        <p className="text-muted text-xs">
           I campi contrassegnati con{' '}
           <span aria-hidden className="text-danger">
             *
@@ -245,8 +245,8 @@ export function ContactForm({ topics }: { topics: string[] }) {
 
 const inputClass = (error?: string) =>
   cn(
-    'block min-h-12 w-full rounded-sm border bg-ivory px-4 text-[1rem] text-charcoal transition-colors placeholder:text-stone focus:border-charcoal focus:outline-2 focus:outline-offset-2 focus:outline-taupe-deep',
-    error ? 'border-danger' : 'border-linen',
+    'block min-h-12 w-full rounded-sm border bg-surface px-4 text-[1rem] text-ink transition-colors placeholder:text-muted focus:border-ink focus:outline-2 focus:outline-offset-2 focus:outline-accent-deep',
+    error ? 'border-danger' : 'border-line-strong',
   )
 
 function Field({
@@ -270,7 +270,7 @@ function Field({
     <div>
       <label
         htmlFor={htmlFor}
-        className="text-charcoal mb-2 flex items-baseline justify-between text-sm font-medium"
+        className="text-ink mb-2 flex items-baseline justify-between text-sm font-medium"
       >
         <span>
           {label}
@@ -283,7 +283,7 @@ function Field({
             </>
           ) : null}
         </span>
-        {hint ? <span className="text-stone text-xs font-normal">{hint}</span> : null}
+        {hint ? <span className="text-muted text-xs font-normal">{hint}</span> : null}
       </label>
       {children}
       {error ? (

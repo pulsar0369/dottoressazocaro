@@ -21,18 +21,18 @@ export function StandardPageTemplate({ page }: { page: Page }) {
         {isLegal && !page.legalReviewed ? (
           <div
             role="note"
-            className="border-danger bg-cream text-graphite mb-10 flex gap-3 border-l-2 p-5 text-sm"
+            className="border-danger bg-tint text-ink-soft mb-10 flex gap-3 border-l-2 p-5 text-sm"
           >
             <AlertTriangle aria-hidden className="text-danger mt-0.5 size-4 shrink-0" />
             <p>
-              <strong className="text-charcoal">Documento in revisione.</strong> Questa pagina è una
+              <strong className="text-ink">Documento in revisione.</strong> Questa pagina è una
               bozza in fase di verifica legale e potrebbe essere aggiornata.
             </p>
           </div>
         ) : null}
         <RichText data={page.content} />
         {isLegal ? (
-          <p className="text-stone mt-12 text-sm">
+          <p className="text-muted mt-12 text-sm">
             Ultimo aggiornamento: {formatDate(page.updatedAt)}
           </p>
         ) : null}

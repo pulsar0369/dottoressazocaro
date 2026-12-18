@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, Inter } from 'next/font/google'
+import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import type { ReactNode } from 'react'
 
 import { ConsentManager } from '@/components/consent/ConsentManager'
@@ -16,11 +16,9 @@ import { getSiteUrl } from '@/lib/utilities/paths'
 import './globals.css'
 
 // Both families are SIL Open Font License, self-hosted by next/font (no request to Google at runtime).
-const cormorant = Cormorant_Garamond({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
-  variable: '--font-cormorant',
+  variable: '--font-jakarta',
   display: 'swap',
 })
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
@@ -31,7 +29,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 }
 
-export const viewport: Viewport = { themeColor: '#faf7f2', width: 'device-width', initialScale: 1 }
+export const viewport: Viewport = { themeColor: '#f7fafa', width: 'device-width', initialScale: 1 }
 
 export default async function FrontendLayout({ children }: { children: ReactNode }) {
   const [nav, settings, categories, doctor] = await Promise.all([
@@ -41,7 +39,7 @@ export default async function FrontendLayout({ children }: { children: ReactNode
     getDoctorProfile(),
   ])
   return (
-    <html lang="it" className={`${cormorant.variable} ${inter.variable}`}>
+    <html lang="it" className={`${jakarta.variable} ${inter.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <SkipLink />
         <PreviewBanner />

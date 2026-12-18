@@ -53,10 +53,10 @@ export default async function ContactPage() {
           <h2 className="text-h2">Lo studio</h2>
           <ul className="mt-8 space-y-7">
             <li className="flex gap-4">
-              <MapPin aria-hidden className="text-taupe mt-1 size-5 shrink-0" />
+              <MapPin aria-hidden className="text-accent mt-1 size-5 shrink-0" />
               <div>
-                <p className="text-charcoal font-medium">Indirizzo</p>
-                <address className="text-graphite not-italic">
+                <p className="text-ink font-medium">Indirizzo</p>
+                <address className="text-ink-soft not-italic">
                   {a.street}
                   <br />
                   {a.postalCode} {a.city}
@@ -65,31 +65,31 @@ export default async function ContactPage() {
                   href={mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-underline text-taupe-deep mt-1 inline-block text-sm"
+                  className="link-underline text-accent-deep mt-1 inline-block text-sm"
                 >
                   Apri in Google Maps<span className="sr-only"> (nuova finestra)</span>
                 </a>
               </div>
             </li>
             <li className="flex gap-4">
-              <Phone aria-hidden className="text-taupe mt-1 size-5 shrink-0" />
+              <Phone aria-hidden className="text-accent mt-1 size-5 shrink-0" />
               <div>
-                <p className="text-charcoal font-medium">Telefono</p>
-                <a href={telHref(settings.phone)} className="text-graphite hover:text-charcoal">
+                <p className="text-ink font-medium">Telefono</p>
+                <a href={telHref(settings.phone)} className="text-ink-soft hover:text-ink">
                   {settings.phoneDisplay}
                 </a>
               </div>
             </li>
             {settings.whatsapp ? (
               <li className="flex gap-4">
-                <MessageCircle aria-hidden className="text-taupe mt-1 size-5 shrink-0" />
+                <MessageCircle aria-hidden className="text-accent mt-1 size-5 shrink-0" />
                 <div>
-                  <p className="text-charcoal font-medium">WhatsApp</p>
+                  <p className="text-ink font-medium">WhatsApp</p>
                   <a
                     href={whatsappHref(settings.whatsapp)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-graphite hover:text-charcoal"
+                    className="text-ink-soft hover:text-ink"
                   >
                     Scrivici su WhatsApp<span className="sr-only"> (nuova finestra)</span>
                   </a>
@@ -98,12 +98,12 @@ export default async function ContactPage() {
             ) : null}
             {settings.email ? (
               <li className="flex gap-4">
-                <Mail aria-hidden className="text-taupe mt-1 size-5 shrink-0" />
+                <Mail aria-hidden className="text-accent mt-1 size-5 shrink-0" />
                 <div>
-                  <p className="text-charcoal font-medium">Email</p>
+                  <p className="text-ink font-medium">Email</p>
                   <a
                     href={`mailto:${settings.email}`}
-                    className="text-graphite hover:text-charcoal break-all"
+                    className="text-ink-soft hover:text-ink break-all"
                   >
                     {settings.email}
                   </a>
@@ -111,11 +111,11 @@ export default async function ContactPage() {
               </li>
             ) : null}
             <li className="flex gap-4">
-              <Clock aria-hidden className="text-taupe mt-1 size-5 shrink-0" />
+              <Clock aria-hidden className="text-accent mt-1 size-5 shrink-0" />
               <div>
-                <p className="text-charcoal font-medium">Orari</p>
+                <p className="text-ink font-medium">Orari</p>
                 {settings.openingHours?.length ? (
-                  <ul className="text-graphite">
+                  <ul className="text-ink-soft">
                     {settings.openingHours.map((o) => (
                       <li key={o.id ?? o.days}>
                         {o.days}: {o.hours}
@@ -123,7 +123,7 @@ export default async function ContactPage() {
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-graphite">{settings.availabilityNote || 'Su appuntamento'}</p>
+                  <p className="text-ink-soft">{settings.availabilityNote || 'Su appuntamento'}</p>
                 )}
               </div>
             </li>
@@ -131,11 +131,11 @@ export default async function ContactPage() {
           {page?.content ? <RichText data={page.content} className="mt-10" /> : null}
         </div>
 
-        <section aria-labelledby="form-title" className="border-sand bg-ivory border p-6 sm:p-10">
+        <section aria-labelledby="form-title" className="border-line bg-surface border p-6 sm:p-10">
           <h2 id="form-title" className="text-h2">
             Richiedi una visita
           </h2>
-          <p className="text-graphite mt-3 mb-8">
+          <p className="text-ink-soft mt-3 mb-8">
             Compila il modulo: riceverai una risposta via email o telefono.
           </p>
           <Suspense fallback={<div className="min-h-96" aria-busy="true" />}>
@@ -145,7 +145,7 @@ export default async function ContactPage() {
       </Container>
 
       {faqs.length ? (
-        <Section tone="cream" labelledBy="contact-faq" spacing="compact">
+        <Section tone="tint" labelledBy="contact-faq" spacing="compact">
           <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
             <h2 id="contact-faq" className="text-h2">
               Domande e risposte

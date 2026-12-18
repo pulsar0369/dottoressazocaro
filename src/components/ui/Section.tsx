@@ -3,7 +3,7 @@ import { cn } from '@/lib/utilities/cn'
 
 type Props = {
   children: ReactNode
-  tone?: 'ivory' | 'cream' | 'dark'
+  tone?: 'surface' | 'tint' | 'dark'
   spacing?: 'default' | 'compact' | 'none'
   className?: string
   id?: string
@@ -12,7 +12,7 @@ type Props = {
 
 export function Section({
   children,
-  tone = 'ivory',
+  tone = 'surface',
   spacing = 'default',
   className,
   id,
@@ -23,9 +23,10 @@ export function Section({
       id={id}
       aria-labelledby={labelledBy}
       className={cn(
-        tone === 'ivory' && 'bg-ivory',
-        tone === 'cream' && 'bg-cream',
-        tone === 'dark' && 'bg-espresso text-ivory [&_h2]:text-ivory [&_h3]:text-ivory',
+        tone === 'surface' && 'bg-surface',
+        tone === 'tint' && 'bg-tint',
+        tone === 'dark' &&
+          'from-primary-deep to-primary text-surface [&_h2]:text-surface [&_h3]:text-surface bg-linear-to-br',
         spacing === 'default' && 'py-20 md:py-28',
         spacing === 'compact' && 'py-14 md:py-20',
         className,

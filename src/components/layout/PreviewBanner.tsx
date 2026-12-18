@@ -7,7 +7,7 @@ export async function PreviewBanner() {
   return (
     <div
       role="status"
-      className="bg-taupe-deep text-ivory sticky top-0 z-50 flex items-center justify-center gap-4 px-4 py-2 text-sm"
+      className="bg-accent-deep text-surface sticky top-0 z-50 flex items-center justify-center gap-4 px-4 py-2 text-sm"
     >
       <span>Anteprima: stai vedendo anche i contenuti in bozza.</span>
       <form action="/next/exit-preview/" method="post">

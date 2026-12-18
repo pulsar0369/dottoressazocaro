@@ -10,7 +10,7 @@ import type { NavData } from './types'
 
 export function Header({ nav }: { nav: NavData }) {
   return (
-    <header className="border-sand/80 bg-ivory/95 supports-[backdrop-filter]:bg-ivory/85 sticky top-0 z-40 border-b backdrop-blur">
+    <header className="border-line/70 bg-surface/90 supports-[backdrop-filter]:bg-surface/70 sticky top-0 z-40 border-b backdrop-blur-xl backdrop-saturate-150">
       <Container className="flex h-20 items-center justify-between gap-6">
         <Brand name={nav.brand.name} tagline={nav.brand.tagline} />
         <DesktopNav
@@ -22,9 +22,9 @@ export function Header({ nav }: { nav: NavData }) {
           {nav.phone ? (
             <a
               href={nav.phone.href}
-              className="text-graphite hover:text-charcoal hidden items-center gap-2 px-3 text-sm whitespace-nowrap 2xl:inline-flex"
+              className="text-ink-soft hover:text-ink hidden items-center gap-2 px-3 text-sm whitespace-nowrap 2xl:inline-flex"
             >
-              <Phone aria-hidden className="text-taupe size-4" />
+              <Phone aria-hidden className="text-accent size-4" />
               <span>{nav.phone.display}</span>
             </a>
           ) : null}

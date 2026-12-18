@@ -21,9 +21,9 @@ export function Location({ settings }: { settings: SiteSetting }) {
         </div>
         <ul className="grid gap-6 sm:grid-cols-2">
           <li className="flex gap-3">
-            <MapPin aria-hidden className="text-taupe mt-1 size-5 shrink-0" />
+            <MapPin aria-hidden className="text-accent mt-1 size-5 shrink-0" />
             <div>
-              <p className="text-charcoal">
+              <p className="text-ink">
                 {a.street}
                 <br />
                 {a.postalCode} {a.city}
@@ -32,32 +32,32 @@ export function Location({ settings }: { settings: SiteSetting }) {
                 href={mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-underline text-taupe-deep mt-1 inline-block text-sm"
+                className="link-underline text-accent-deep mt-1 inline-block text-sm"
               >
                 Indicazioni stradali<span className="sr-only"> (Google Maps, nuova finestra)</span>
               </a>
             </div>
           </li>
           <li className="flex gap-3">
-            <Phone aria-hidden className="text-taupe mt-1 size-5 shrink-0" />
-            <a href={telHref(settings.phone)} className="text-charcoal hover:text-taupe-deep">
+            <Phone aria-hidden className="text-accent mt-1 size-5 shrink-0" />
+            <a href={telHref(settings.phone)} className="text-ink hover:text-accent-deep">
               {settings.phoneDisplay}
             </a>
           </li>
           {settings.email ? (
             <li className="flex gap-3">
-              <Mail aria-hidden className="text-taupe mt-1 size-5 shrink-0" />
+              <Mail aria-hidden className="text-accent mt-1 size-5 shrink-0" />
               <a
                 href={`mailto:${settings.email}`}
-                className="text-charcoal hover:text-taupe-deep break-all"
+                className="text-ink hover:text-accent-deep break-all"
               >
                 {settings.email}
               </a>
             </li>
           ) : null}
           <li className="flex gap-3">
-            <Clock aria-hidden className="text-taupe mt-1 size-5 shrink-0" />
-            <div className="text-charcoal">
+            <Clock aria-hidden className="text-accent mt-1 size-5 shrink-0" />
+            <div className="text-ink">
               {settings.openingHours?.length ? (
                 <ul>
                   {settings.openingHours.map((o) => (

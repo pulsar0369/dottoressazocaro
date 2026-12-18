@@ -9,11 +9,11 @@ export function MobileActionBar({ nav }: { nav: NavData }) {
   return (
     <nav
       aria-label="Azioni rapide"
-      className="border-sand bg-ivory/97 fixed inset-x-0 bottom-0 z-30 flex border-t pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden"
+      className="border-line bg-surface/97 fixed inset-x-0 bottom-0 z-30 flex border-t pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden"
     >
       {nav.phone ? (
-        <a href={nav.phone.href} className={`${item} text-charcoal`}>
-          <Phone aria-hidden className="text-taupe-deep size-5" /> Chiama
+        <a href={nav.phone.href} className={`${item} text-ink`}>
+          <Phone aria-hidden className="text-accent-deep size-5" /> Chiama
         </a>
       ) : null}
       {nav.whatsappHref ? (
@@ -21,14 +21,14 @@ export function MobileActionBar({ nav }: { nav: NavData }) {
           href={nav.whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${item} text-charcoal`}
+          className={`${item} text-ink`}
         >
-          <MessageCircle aria-hidden className="text-taupe-deep size-5" /> WhatsApp
+          <MessageCircle aria-hidden className="text-accent-deep size-5" /> WhatsApp
         </a>
       ) : null}
       <Link
         href={nav.cta.href}
-        className={`${item} bg-espresso text-ivory`}
+        className={`${item} bg-primary text-surface`}
         data-track="appointment_cta_click"
         data-track-label="mobile_bar"
       >

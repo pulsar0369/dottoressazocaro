@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import { ArrowRight } from 'lucide-react'
 
-import { Approach } from '@/components/homepage/Approach'
-import { DoctorIntro } from '@/components/homepage/DoctorIntro'
-import { Hero } from '@/components/homepage/Hero'
-import { Location } from '@/components/homepage/Location'
-import { Trust } from '@/components/homepage/Trust'
+import { Approach } from '@/components/sections/home/Approach'
+import { DoctorIntro } from '@/components/sections/home/DoctorIntro'
+import { Hero } from '@/components/sections/home/Hero'
+import { Location } from '@/components/sections/home/Location'
+import { Trust } from '@/components/sections/home/Trust'
 import { CtaSection } from '@/components/shared/CtaSection'
 import { FaqAccordion } from '@/components/shared/FaqAccordion'
 import { CategoryCard } from '@/components/treatments/CategoryCard'
@@ -74,14 +74,14 @@ export default async function HomePage() {
       <Hero hero={home.hero} settings={settings} />
 
       {home.intro?.heading ? (
-        <Section spacing="compact" labelledBy="intro-title" className="border-sand border-t">
+        <Section spacing="compact" labelledBy="intro-title" className="border-line border-t">
           <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
             <SectionHeading
               id="intro-title"
               eyebrow={home.intro.eyebrow}
               title={home.intro.heading}
             />
-            <p className="text-lead text-graphite self-end whitespace-pre-line">
+            <p className="text-lead text-ink-soft self-end whitespace-pre-line">
               {home.intro.body}
             </p>
           </Container>
@@ -89,7 +89,7 @@ export default async function HomePage() {
       ) : null}
 
       {shownCategories.length ? (
-        <Section tone="ivory" labelledBy="categories-title" className="pt-0 md:pt-0">
+        <Section tone="surface" labelledBy="categories-title" className="pt-0 md:pt-0">
           <Container>
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <SectionHeading

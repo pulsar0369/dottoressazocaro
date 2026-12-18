@@ -54,7 +54,7 @@ export function MediaImage({
     )
   }
   return (
-    <div className={cn('bg-cream relative overflow-hidden', aspect, className)}>
+    <div className={cn('bg-tint relative overflow-hidden', aspect, className)}>
       <Image
         src={src}
         alt={media.alt ?? ''}
