@@ -43,7 +43,7 @@ export async function CategoryTemplate({ category }: { category: TreatmentCatego
       </Section>
 
       {hasIntro ? (
-        <Section tone="cream" spacing="compact" labelledBy="category-about">
+        <Section tone="tint" spacing="compact" labelledBy="category-about">
           <Container size="prose">
             <h2 id="category-about" className="sr-only">
               Approfondimento: {category.name}

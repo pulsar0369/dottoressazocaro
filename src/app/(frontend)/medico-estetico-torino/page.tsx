@@ -48,33 +48,33 @@ export default async function DoctorPage() {
             placeholderLabel="Ritratto professionale da fornire"
           />
           {doctor.quote?.text ? (
-            <figure className="border-taupe mt-8 border-l pl-5">
-              <blockquote className="text-charcoal font-serif text-[1.45rem] leading-snug italic">
+            <figure className="border-accent mt-8 border-l pl-5">
+              <blockquote className="text-ink font-display text-[1.45rem] leading-snug">
                 “{doctor.quote.text}”
               </blockquote>
               {doctor.quote.author ? (
-                <figcaption className="text-stone mt-2 text-sm">— {doctor.quote.author}</figcaption>
+                <figcaption className="text-muted mt-2 text-sm">— {doctor.quote.author}</figcaption>
               ) : null}
             </figure>
           ) : null}
         </div>
         <div>
-          <p className="text-lead text-charcoal">{doctor.summary}</p>
+          <p className="text-lead text-ink">{doctor.summary}</p>
           <RichText data={doctor.bio} className="mt-8" />
         </div>
       </Container>
 
       {doctor.approachPoints?.length ? (
-        <Section tone="cream" labelledBy="approach-title" spacing="compact">
+        <Section tone="tint" labelledBy="approach-title" spacing="compact">
           <Container>
             <h2 id="approach-title" className="text-h2">
               {doctor.approachHeading || 'Il mio approccio'}
             </h2>
             <ul className="mt-12 grid gap-10 md:grid-cols-3">
               {doctor.approachPoints.map((pt) => (
-                <li key={pt.id ?? pt.title} className="border-linen border-t pt-6">
+                <li key={pt.id ?? pt.title} className="border-line-strong border-t pt-6">
                   <h3 className="text-h3">{pt.title}</h3>
-                  <p className="text-graphite mt-3">{pt.text}</p>
+                  <p className="text-ink-soft mt-3">{pt.text}</p>
                 </li>
               ))}
             </ul>
@@ -94,33 +94,33 @@ export default async function DoctorPage() {
       ) : null}
 
       {doctor.credentials?.length ? (
-        <Section tone="cream" labelledBy="credentials-title" spacing="compact">
+        <Section tone="tint" labelledBy="credentials-title" spacing="compact">
           <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
             <h2 id="credentials-title" className="text-h2">
               Formazione e titoli accademici
             </h2>
             <div>
-              <ol className="border-linen relative space-y-10 border-l pl-8">
+              <ol className="border-line-strong relative space-y-10 border-l pl-8">
                 {doctor.credentials.map((c) => (
                   <li key={c.id ?? c.title} className="relative">
                     <span
                       aria-hidden
-                      className="bg-ivory ring-linen absolute top-1 -left-[2.6rem] flex size-5 items-center justify-center rounded-full ring-1"
+                      className="bg-surface ring-line-strong absolute top-1 -left-[2.6rem] flex size-5 items-center justify-center rounded-full ring-1"
                     >
-                      <GraduationCap className="text-taupe-deep size-3" />
+                      <GraduationCap className="text-accent-deep size-3" />
                     </span>
-                    <p className="text-stone text-xs font-medium tracking-wide uppercase">
+                    <p className="text-muted text-xs font-medium tracking-wide uppercase">
                       {c.period}
                     </p>
-                    <h3 className="mt-1 font-serif text-[1.45rem] leading-snug">
+                    <h3 className="font-display mt-1 text-[1.45rem] leading-snug">
                       {c.title}
                       {c.inProgress ? (
-                        <span className="text-taupe-deep ml-2 align-middle font-sans text-xs tracking-wide uppercase">
+                        <span className="text-accent-deep ml-2 align-middle font-sans text-xs tracking-wide uppercase">
                           in corso
                         </span>
                       ) : null}
                     </h3>
-                    <p className="text-graphite mt-1">
+                    <p className="text-ink-soft mt-1">
                       {[c.institution, c.detail].filter(Boolean).join(' · ')}
                     </p>
                   </li>
@@ -131,8 +131,8 @@ export default async function DoctorPage() {
                   <h3 className="text-h3">Esperienza professionale</h3>
                   <ul className="mt-5 space-y-3">
                     {doctor.experience.map((e) => (
-                      <li key={e.id ?? e.role} className="text-graphite flex gap-3">
-                        <Stethoscope aria-hidden className="text-taupe mt-1 size-4 shrink-0" />
+                      <li key={e.id ?? e.role} className="text-ink-soft flex gap-3">
+                        <Stethoscope aria-hidden className="text-accent mt-1 size-4 shrink-0" />
                         <span>
                           {[e.role, e.organisation, e.period].filter(Boolean).join(' · ')}
                         </span>

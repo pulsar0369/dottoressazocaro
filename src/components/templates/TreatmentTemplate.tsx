@@ -70,14 +70,14 @@ export async function TreatmentTemplate({ treatment }: { treatment: Treatment })
           ) : null}
 
           {sections.length > 1 ? (
-            <nav aria-label="In questa pagina" className="border-sand mb-12 border-y py-5">
+            <nav aria-label="In questa pagina" className="border-line mb-12 border-y py-5">
               <p className="eyebrow mb-3">In questa pagina</p>
               <ol className="grid gap-2 sm:grid-cols-2">
                 {sections.map((s, i) => (
                   <li key={s.id ?? i}>
                     <a
                       href={`#sezione-${i + 1}`}
-                      className="link-underline text-graphite text-[0.95rem]"
+                      className="link-underline text-ink-soft text-[0.95rem]"
                     >
                       {s.heading}
                     </a>
@@ -116,12 +116,12 @@ export async function TreatmentTemplate({ treatment }: { treatment: Treatment })
         </article>
 
         <aside aria-label="Prenotazione" className="lg:sticky lg:top-28 lg:self-start">
-          <div className="border-sand bg-cream/60 border p-7">
+          <div className="border-line bg-tint/60 border p-7">
             <p className="eyebrow">Valutazione medica</p>
-            <p className="mt-3 font-serif text-[1.6rem] leading-tight">
+            <p className="font-display mt-3 text-[1.6rem] leading-tight">
               Ogni trattamento inizia con una visita
             </p>
-            <p className="text-graphite mt-3 text-[0.95rem]">
+            <p className="text-ink-soft mt-3 text-[0.95rem]">
               Durante la visita vengono valutate indicazioni, controindicazioni e aspettative
               realistiche.
             </p>
@@ -152,7 +152,7 @@ export async function TreatmentTemplate({ treatment }: { treatment: Treatment })
           {category ? (
             <Link
               href={categoryPath(category)}
-              className="text-taupe-deep hover:text-charcoal mt-5 block text-sm"
+              className="text-accent-deep hover:text-ink mt-5 block text-sm"
             >
               ← Tutti i trattamenti: {category.name}
             </Link>
@@ -161,7 +161,7 @@ export async function TreatmentTemplate({ treatment }: { treatment: Treatment })
       </Container>
 
       {related.length ? (
-        <Section tone="cream" labelledBy="related-title" spacing="compact">
+        <Section tone="tint" labelledBy="related-title" spacing="compact">
           <Container>
             <h2 id="related-title" className="text-h2">
               Trattamenti correlati

@@ -23,19 +23,19 @@ export function ArticleCard({
       />
       <time
         dateTime={article.publishedAt}
-        className="text-stone mt-5 text-xs font-medium tracking-wide uppercase"
+        className="text-muted mt-5 text-xs font-medium tracking-wide uppercase"
       >
         {formatDate(article.publishedAt)}
       </time>
-      <H className="mt-2 font-serif text-[1.5rem] leading-snug">
+      <H className="font-display mt-2 text-[1.5rem] leading-snug">
         <Link
           href={articlePath(article)}
-          className="group-hover:text-taupe-deep after:absolute after:inset-0"
+          className="group-hover:text-accent-deep after:absolute after:inset-0"
         >
           {article.title}
         </Link>
       </H>
-      <p className="text-graphite mt-2 line-clamp-3 text-[0.95rem]">{article.excerpt}</p>
+      <p className="text-ink-soft mt-2 line-clamp-3 text-[0.95rem]">{article.excerpt}</p>
     </article>
   )
 }

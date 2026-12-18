@@ -10,7 +10,7 @@ export function TreatmentGrid({
 }) {
   if (!treatments.length) {
     return (
-      <p className="text-graphite">I trattamenti di questa sezione saranno pubblicati a breve.</p>
+      <p className="text-ink-soft">I trattamenti di questa sezione saranno pubblicati a breve.</p>
     )
   }
   return (

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Sparkles } from 'lucide-react'
 import type { TreatmentCategory } from '@/payload-types'
 import { categoryPath } from '@/lib/utilities/paths'
 
@@ -13,29 +13,44 @@ export function CategoryCard({
   count?: number
 }) {
   return (
-    <article className="group border-charcoal/20 relative flex h-full flex-col border-t pt-6">
-      <div className="flex items-baseline justify-between gap-4">
-        {typeof index === 'number' ? (
-          <span className="text-taupe-deep font-serif text-lg italic">
-            {String(index + 1).padStart(2, '0')}
-          </span>
-        ) : null}
+    <article className="group card card-hover relative flex h-full flex-col overflow-hidden p-7">
+      <span
+        aria-hidden
+        className="bg-glow/40 pointer-events-none absolute -top-16 -right-16 size-40 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+      />
+      <div className="flex items-center justify-between gap-4">
+        <span className="from-tint to-glow/50 text-primary grid size-12 place-items-center rounded-2xl bg-linear-to-br">
+          {typeof index === 'number' ? (
+            <span className="font-display text-base font-bold">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+          ) : (
+            <Sparkles aria-hidden className="size-5" />
+          )}
+        </span>
         {typeof count === 'number' && count > 0 ? (
-          <span className="text-stone text-xs tracking-wide">
+          <span className="bg-tint text-accent-deep rounded-full px-3 py-1 text-xs font-medium">
             {count === 1 ? '1 trattamento' : `${count} trattamenti`}
           </span>
         ) : null}
       </div>
-      <h3 className="mt-4 font-serif text-[1.8rem] leading-tight">
-        <Link href={categoryPath(category)} className="after:absolute after:inset-0">
+      <h3 className="text-h3 mt-6">
+        <Link
+          href={categoryPath(category)}
+          className="after:rounded-card after:absolute after:inset-0 focus-visible:outline-none"
+        >
           {category.name}
         </Link>
       </h3>
-      <p className="text-graphite mt-3 text-[0.97rem]">{category.shortDescription}</p>
-      <span className="text-taupe-deep mt-auto inline-flex items-center gap-2 pt-5 text-sm font-medium">
+      <p className="text-ink-soft mt-3 text-[0.97rem]">{category.shortDescription}</p>
+      <span className="text-accent-deep mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold">
         Esplora{' '}
         <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
       </span>
+      <span
+        aria-hidden
+        className="ring-accent-deep rounded-card pointer-events-none absolute inset-0 ring-offset-2 group-has-[a:focus-visible]:ring-2"
+      />
     </article>
   )
 }

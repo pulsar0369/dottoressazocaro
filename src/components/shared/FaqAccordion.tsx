@@ -20,19 +20,17 @@ export function FaqAccordion({
 }) {
   if (!items.length) return null
   return (
-    <div className={cn('divide-sand border-sand divide-y border-y', className)}>
+    <div className={cn('divide-line border-line divide-y border-y', className)}>
       {items.map((f) => (
         <details key={f.question} className="group">
           <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-left [&::-webkit-details-marker]:hidden">
-            <span className="text-charcoal font-serif text-[1.35rem] leading-snug">
-              {f.question}
-            </span>
+            <span className="text-ink font-display text-[1.35rem] leading-snug">{f.question}</span>
             <Plus
               aria-hidden
-              className="text-taupe mt-1.5 size-5 shrink-0 transition-transform duration-300 group-open:rotate-45"
+              className="text-accent mt-1.5 size-5 shrink-0 transition-transform duration-300 group-open:rotate-45"
             />
           </summary>
-          <div className="text-graphite -mt-1 max-w-3xl pb-7 whitespace-pre-line">{f.answer}</div>
+          <div className="text-ink-soft -mt-1 max-w-3xl pb-7 whitespace-pre-line">{f.answer}</div>
         </details>
       ))}
       {withSchema ? <JsonLd data={faqJsonLd(items)} /> : null}

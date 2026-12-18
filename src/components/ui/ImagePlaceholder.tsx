@@ -16,13 +16,13 @@ export function ImagePlaceholder({
       role="img"
       aria-label={`Segnaposto: ${label}`}
       className={cn(
-        'relative flex items-start overflow-hidden bg-[linear-gradient(135deg,var(--color-cream),var(--color-sand))]',
+        'relative flex items-start overflow-hidden bg-[linear-gradient(135deg,var(--color-tint),var(--color-line))]',
         className,
       )}
     >
       <svg
         aria-hidden="true"
-        className="text-linen/70 absolute inset-0 h-full w-full"
+        className="text-line-strong/70 absolute inset-0 h-full w-full"
         preserveAspectRatio="none"
       >
         <defs>
@@ -38,7 +38,7 @@ export function ImagePlaceholder({
         </defs>
         <rect width="100%" height="100%" fill="url(#zocaro-lines)" />
       </svg>
-      <span className="bg-ivory/90 text-stone relative m-4 rounded-full px-3 py-1 text-[0.7rem] font-medium tracking-wide uppercase">
+      <span className="bg-surface/90 text-muted relative m-4 rounded-full px-3 py-1 text-[0.7rem] font-medium tracking-wide uppercase">
         {label}
       </span>
     </div>

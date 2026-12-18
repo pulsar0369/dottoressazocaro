@@ -3,51 +3,59 @@
 
 /*
  * Design tokens — Dott.ssa Gaia Zocaro
- * Warm ivory surfaces, charcoal type, restrained taupe accent.
+ * Clinical-calm palette: airy mint-white surfaces, deep ink type, petrol-teal brand colour
+ * and a fresh aqua accent. Semantic names (surface / ink / accent / primary) so the
+ * palette can change without touching components.
  * All text/background pairs used below meet WCAG 2.2 AA (≥ 4.5:1 for body text).
  */
 @theme {
   /* Surfaces */
-  --color-ivory: #faf7f2; /* page background */
-  --color-cream: #f3ede4; /* alternate sections */
-  --color-sand: #e6ddd0; /* borders, dividers */
-  --color-linen: #d9cdbd; /* stronger borders, placeholders */
+  --color-surface: #f7fafa; /* page background */
+  --color-tint: #ebf4f3; /* alternate sections */
+  --color-line: #d5e5e3; /* borders, dividers */
+  --color-line-strong: #b4d0cc; /* stronger borders, placeholders */
 
   /* Text */
-  --color-charcoal: #2a2624; /* primary text (14.0:1 on ivory) */
-  --color-graphite: #4f4843; /* secondary text (8.4:1 on ivory) */
-  --color-stone: #6b625b; /* muted text (5.6:1 on ivory) */
+  --color-ink: #0d1f26; /* primary text (16.1:1 on surface) */
+  --color-ink-soft: #344a52; /* secondary text (8.9:1 on surface) */
+  --color-muted: #55696f; /* muted text (5.5:1 on surface, 5.2:1 on tint) */
 
-  /* Accent */
-  --color-taupe: #8a7666; /* decorative only: lines, icons (4.0:1) */
-  --color-taupe-deep: #6e5c4f; /* accent text & links (5.9:1 on ivory, 5.5:1 on cream) */
-  --color-espresso: #3a322d; /* primary buttons, dark sections */
+  /* Brand */
+  --color-accent: #3fa69a; /* decorative only: lines, icons, glows */
+  --color-accent-deep: #0b6b64; /* accent text & links (6.1:1 on surface, 5.7:1 on tint) */
+  --color-primary: #0e4a58; /* primary buttons, dark sections (9.4:1 with surface) */
+  --color-primary-deep: #08323d;
+  --color-glow: #8fd6cb;
+  --color-blush: #f3d9cf; /* warm counterpoint, decorative only */
 
   /* Feedback */
-  --color-success: #2f6b4f;
+  --color-success: #1f6b4f;
   --color-danger: #a23b2c;
 
   /* Typography */
-  --font-serif: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  --font-display: var(--font-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-sans: var(--font-inter), 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --text-display: clamp(2.6rem, 1.8rem + 3.4vw, 4.75rem);
+  --text-display: clamp(2.4rem, 1.6rem + 3.2vw, 4.4rem);
   --text-display--line-height: 1.04;
-  --text-h1: clamp(2.25rem, 1.7rem + 2.3vw, 3.6rem);
+  --text-h1: clamp(2.1rem, 1.6rem + 2vw, 3.3rem);
   --text-h1--line-height: 1.08;
-  --text-h2: clamp(1.85rem, 1.5rem + 1.5vw, 2.75rem);
-  --text-h2--line-height: 1.12;
-  --text-h3: clamp(1.35rem, 1.2rem + 0.6vw, 1.7rem);
-  --text-h3--line-height: 1.2;
-  --text-lead: clamp(1.075rem, 1rem + 0.35vw, 1.25rem);
-  --text-lead--line-height: 1.6;
+  --text-h2: clamp(1.7rem, 1.4rem + 1.3vw, 2.5rem);
+  --text-h2--line-height: 1.14;
+  --text-h3: clamp(1.25rem, 1.15rem + 0.5vw, 1.55rem);
+  --text-h3--line-height: 1.25;
+  --text-lead: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+  --text-lead--line-height: 1.65;
 
-  --tracking-eyebrow: 0.18em;
+  --tracking-eyebrow: 0.16em;
 
   /* Layout */
   --container-page: 76rem;
   --container-prose: 44rem;
-  --radius-card: 0.25rem;
+  --radius-card: 1.5rem;
+
+  --shadow-soft: 0 1px 2px rgb(13 31 38 / 0.04), 0 12px 32px -12px rgb(14 74 88 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(13 31 38 / 0.04), 0 28px 60px -20px rgb(14 74 88 / 0.3);
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -59,7 +67,7 @@
   }
 
   body {
-    @apply bg-ivory text-charcoal font-sans text-[1.0625rem] leading-relaxed antialiased;
+    @apply bg-surface text-ink font-sans text-[1.0625rem] leading-relaxed antialiased;
     text-rendering: optimizeLegibility;
   }
 
@@ -67,7 +75,7 @@
   h2,
   h3,
   h4 {
-    @apply text-charcoal font-serif font-medium;
+    @apply text-ink font-display font-semibold tracking-tight;
     text-wrap: balance;
   }
 
@@ -76,12 +84,12 @@
   }
 
   ::selection {
-    @apply bg-sand text-charcoal;
+    @apply bg-line text-ink;
   }
 
   /* Visible, consistent focus for keyboard users (WCAG 2.4.7 / 2.4.13). */
   :focus-visible {
-    outline: 2px solid var(--color-taupe-deep);
+    outline: 2px solid var(--color-accent-deep);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -100,36 +108,85 @@
 
 @layer components {
   .eyebrow {
-    @apply tracking-eyebrow text-taupe-deep font-sans text-xs font-semibold uppercase;
+    @apply tracking-eyebrow text-accent-deep inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply bg-accent size-1.5 shrink-0 rounded-full;
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent) 22%, transparent);
+  }
+
+  /* Frosted surface for floating cards over gradients / 3D. */
+  .glass {
+    @apply border border-white/70 bg-white/65 backdrop-blur-xl;
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* Soft aurora background used behind the hero and CTA blocks. */
+  .bg-aurora {
+    background:
+      radial-gradient(
+        60% 55% at 85% 20%,
+        color-mix(in oklab, var(--color-glow) 55%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        45% 45% at 10% 85%,
+        color-mix(in oklab, var(--color-blush) 70%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(50% 50% at 50% 50%, var(--color-tint), transparent 80%), var(--color-surface);
+  }
+
+  /* Fine dot grid, used as a subtle texture. */
+  .bg-dots {
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--color-primary) 14%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  .card {
+    @apply rounded-card border-line/80 border bg-white transition-[box-shadow,transform,border-color] duration-500 ease-(--ease-soft);
+    box-shadow: var(--shadow-soft);
+  }
+  .card-hover:hover {
+    @apply border-line-strong -translate-y-1;
+    box-shadow: var(--shadow-lift);
+  }
+
+  .text-gradient {
+    @apply from-primary via-accent-deep to-accent bg-linear-to-r bg-clip-text text-transparent;
   }
 
   .link-underline {
-    @apply decoration-taupe/50 hover:text-taupe-deep hover:decoration-taupe-deep underline decoration-1 underline-offset-4 transition-colors;
+    @apply decoration-accent/50 hover:text-accent-deep hover:decoration-accent-deep underline decoration-1 underline-offset-4 transition-colors;
   }
 
   /* Long-form CMS content */
   .prose-zocaro {
-    @apply prose prose-lg text-graphite max-w-none;
-    --tw-prose-body: var(--color-graphite);
-    --tw-prose-headings: var(--color-charcoal);
-    --tw-prose-links: var(--color-taupe-deep);
-    --tw-prose-bold: var(--color-charcoal);
-    --tw-prose-bullets: var(--color-taupe);
-    --tw-prose-counters: var(--color-taupe-deep);
-    --tw-prose-quotes: var(--color-charcoal);
-    --tw-prose-quote-borders: var(--color-linen);
-    --tw-prose-hr: var(--color-sand);
+    @apply prose prose-lg text-ink-soft max-w-none;
+    --tw-prose-body: var(--color-ink-soft);
+    --tw-prose-headings: var(--color-ink);
+    --tw-prose-links: var(--color-accent-deep);
+    --tw-prose-bold: var(--color-ink);
+    --tw-prose-bullets: var(--color-accent);
+    --tw-prose-counters: var(--color-accent-deep);
+    --tw-prose-quotes: var(--color-ink);
+    --tw-prose-quote-borders: var(--color-line-strong);
+    --tw-prose-hr: var(--color-line);
     /* Imported content contains raw URLs (e.g. bibliography links). */
     overflow-wrap: break-word;
   }
   .prose-zocaro :where(h2, h3, h4) {
-    @apply font-serif font-medium;
+    @apply font-display font-semibold tracking-tight;
   }
   .prose-zocaro :where(h2) {
-    @apply text-h3 mt-12 md:text-[2rem];
+    @apply text-h3 mt-12 md:text-[1.75rem];
   }
   .prose-zocaro :where(h3) {
-    @apply text-[1.45rem];
+    @apply text-[1.3rem];
   }
   .prose-zocaro :where(a) {
     @apply underline-offset-4;
@@ -137,5 +194,30 @@
   }
   .prose-zocaro :where(img) {
     @apply rounded-card;
+  }
+}
+
+/* Scroll-driven reveal (progressive enhancement; see components/ui/Reveal.tsx). */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes float-slow {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry var(--reveal-offset, 0%) entry calc(45% + var(--reveal-offset, 0%));
+    }
+  }
+  .animate-float {
+    animation: float-slow 6s var(--ease-soft) infinite;
   }
 }

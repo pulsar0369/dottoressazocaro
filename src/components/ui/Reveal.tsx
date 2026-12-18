@@ -1,11 +1,11 @@
-'use client'
-
-import { motion, useReducedMotion } from 'motion/react'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
+import { cn } from '@/lib/utilities/cn'
 
 /**
- * Subtle fade-up when content scrolls into view. Used only below the fold
- * (never on the LCP element) and disabled for prefers-reduced-motion.
+ * Fade-up as content scrolls into view, done with a CSS scroll-driven animation
+ * (`animation-timeline: view()`), so it needs no JavaScript. Content is always
+ * visible: without JS, in browsers that lack support, and for
+ * prefers-reduced-motion (see `.reveal` in globals.css).
  */
 export function Reveal({
   children,
@@ -13,20 +13,14 @@ export function Reveal({
   className,
 }: {
   children: ReactNode
+  /** Stagger, in seconds (mapped to a later start of the animation range). */
   delay?: number
   className?: string
 }) {
-  const reduce = useReducedMotion()
-  if (reduce) return <div className={className}>{children}</div>
+  const style = { '--reveal-offset': `${Math.round(delay * 60)}%` } as CSSProperties
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -60px 0px' }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <div className={cn('reveal', className)} style={style}>
       {children}
-    </motion.div>
+    </div>
   )
 }

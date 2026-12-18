@@ -11,21 +11,21 @@ export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: 
   return (
     <>
       <nav aria-label="Percorso" className={className}>
-        <ol className="text-stone flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.82rem]">
+        <ol className="text-muted flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.82rem]">
           {all.map((c, i) => {
             const last = i === all.length - 1
             return (
               <li key={c.href} className="flex items-center gap-1.5">
                 {last ? (
-                  <span aria-current="page" className="text-graphite">
+                  <span aria-current="page" className="text-ink-soft">
                     {c.label}
                   </span>
                 ) : (
                   <>
-                    <Link href={c.href} className="hover:text-charcoal hover:underline">
+                    <Link href={c.href} className="hover:text-ink hover:underline">
                       {c.label}
                     </Link>
-                    <ChevronRight aria-hidden className="text-taupe size-3.5" />
+                    <ChevronRight aria-hidden className="text-accent size-3.5" />
                   </>
                 )}
               </li>

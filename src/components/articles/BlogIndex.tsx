@@ -41,19 +41,19 @@ export async function BlogIndex({ pageNumber }: { pageNumber: number }) {
             ))}
           </ul>
         ) : (
-          <p className="text-graphite">Nuovi articoli in arrivo.</p>
+          <p className="text-ink-soft">Nuovi articoli in arrivo.</p>
         )}
 
         {result.totalPages > 1 ? (
           <nav
             aria-label="Paginazione"
-            className="border-sand mt-16 flex items-center justify-center gap-2 border-t pt-10"
+            className="border-line mt-16 flex items-center justify-center gap-2 border-t pt-10"
           >
             {result.hasPrevPage ? (
               <Link
                 href={blogPagePath(pageNumber - 1)}
                 rel="prev"
-                className="text-graphite hover:text-charcoal px-4 py-2 text-sm"
+                className="text-ink-soft hover:text-ink px-4 py-2 text-sm"
               >
                 ← Precedenti
               </Link>
@@ -66,7 +66,7 @@ export async function BlogIndex({ pageNumber }: { pageNumber: number }) {
                     aria-current={n === pageNumber ? 'page' : undefined}
                     className={cn(
                       'inline-flex size-10 items-center justify-center rounded-full text-sm',
-                      n === pageNumber ? 'bg-espresso text-ivory' : 'text-graphite hover:bg-cream',
+                      n === pageNumber ? 'bg-primary text-surface' : 'text-ink-soft hover:bg-tint',
                     )}
                   >
                     <span className="sr-only">Pagina </span>
@@ -79,7 +79,7 @@ export async function BlogIndex({ pageNumber }: { pageNumber: number }) {
               <Link
                 href={blogPagePath(pageNumber + 1)}
                 rel="next"
-                className="text-graphite hover:text-charcoal px-4 py-2 text-sm"
+                className="text-ink-soft hover:text-ink px-4 py-2 text-sm"
               >
                 Successivi →
               </Link>

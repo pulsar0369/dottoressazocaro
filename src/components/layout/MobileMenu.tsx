@@ -27,7 +27,7 @@ export function MobileMenu({ items, categories, cta, phone, whatsappHref, brand 
       <button
         type="button"
         onClick={open}
-        className="text-charcoal hover:bg-cream inline-flex size-11 items-center justify-center rounded-full"
+        className="text-ink hover:bg-tint inline-flex size-11 items-center justify-center rounded-full"
         aria-label="Apri il menu"
         aria-haspopup="dialog"
       >
@@ -37,14 +37,14 @@ export function MobileMenu({ items, categories, cta, phone, whatsappHref, brand 
         ref={ref}
         aria-label="Menu"
         onClose={() => (document.documentElement.style.overflow = '')}
-        className="bg-ivory text-charcoal backdrop:bg-charcoal/40 m-0 h-dvh max-h-none w-full max-w-none p-0 open:flex open:flex-col"
+        className="bg-surface text-ink backdrop:bg-ink/40 m-0 h-dvh max-h-none w-full max-w-none p-0 open:flex open:flex-col"
       >
-        <div className="border-sand flex items-center justify-between border-b px-5 py-4">
-          <span className="font-serif text-xl">{brand.name}</span>
+        <div className="border-line flex items-center justify-between border-b px-5 py-4">
+          <span className="font-display text-xl">{brand.name}</span>
           <button
             type="button"
             onClick={close}
-            className="hover:bg-cream inline-flex size-11 items-center justify-center rounded-full"
+            className="hover:bg-tint inline-flex size-11 items-center justify-center rounded-full"
             aria-label="Chiudi il menu"
             autoFocus
           >
@@ -59,18 +59,18 @@ export function MobileMenu({ items, categories, cta, phone, whatsappHref, brand 
                   href={item.href}
                   onClick={close}
                   aria-current={pathname === item.href ? 'page' : undefined}
-                  className="block py-3 font-serif text-[1.75rem] leading-tight"
+                  className="font-display block py-3 text-[1.75rem] leading-tight"
                 >
                   {item.label}
                 </Link>
                 {item.showTreatmentsMenu && categories.length > 0 ? (
-                  <ul className="border-sand mb-3 ml-1 border-l pl-4">
+                  <ul className="border-line mb-3 ml-1 border-l pl-4">
                     {categories.map((c) => (
                       <li key={c.href}>
                         <Link
                           href={c.href}
                           onClick={close}
-                          className="text-graphite block py-2 text-[0.98rem]"
+                          className="text-ink-soft block py-2 text-[0.98rem]"
                         >
                           {c.name}
                         </Link>
@@ -82,7 +82,7 @@ export function MobileMenu({ items, categories, cta, phone, whatsappHref, brand 
             ))}
           </ul>
         </nav>
-        <div className="border-sand space-y-3 border-t px-5 py-5">
+        <div className="border-line space-y-3 border-t px-5 py-5">
           <Link
             href={cta.href}
             onClick={close}

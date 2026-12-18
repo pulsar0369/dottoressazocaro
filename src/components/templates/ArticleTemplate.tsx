@@ -36,8 +36,8 @@ export async function ArticleTemplate({ article }: { article: Article }) {
           { label: article.title, href: path },
         ]}
         intro={
-          <p className="text-stone text-base">
-            <Link href={DOCTOR_PATH} className="link-underline text-graphite">
+          <p className="text-muted text-base">
+            <Link href={DOCTOR_PATH} className="link-underline text-ink-soft">
               {article.authorName || 'Dott.ssa Gaia Zocaro'}
             </Link>
             {' · '}
@@ -49,7 +49,7 @@ export async function ArticleTemplate({ article }: { article: Article }) {
       />
       <Container size="prose" className="py-14 md:py-20">
         <article>
-          <p className="text-lead text-charcoal mb-10">{article.excerpt}</p>
+          <p className="text-lead text-ink mb-10">{article.excerpt}</p>
           <RichText data={article.content} />
           {faqs.length ? (
             <section aria-labelledby="faq-articolo" className="mt-14">
@@ -64,7 +64,7 @@ export async function ArticleTemplate({ article }: { article: Article }) {
       </Container>
 
       {related.length ? (
-        <Section tone="cream" spacing="compact" labelledBy="article-treatments">
+        <Section tone="tint" spacing="compact" labelledBy="article-treatments">
           <Container>
             <h2 id="article-treatments" className="text-h2">
               Trattamenti collegati

@@ -46,17 +46,17 @@ export default async function TreatmentsIndexPage() {
       />
 
       <Container className="py-14 md:py-20">
-        <nav aria-label="Categorie di trattamento" className="border-sand border-b pb-8">
+        <nav aria-label="Categorie di trattamento" className="border-line border-b pb-8">
           <p className="eyebrow mb-4">Sfoglia per area</p>
           <ul className="flex flex-wrap gap-2">
             {groups.map(({ category, items }) => (
               <li key={category.id}>
                 <a
                   href={`#${category.slug}`}
-                  className="border-sand text-graphite hover:border-charcoal hover:text-charcoal inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm transition-colors"
+                  className="border-line text-ink-soft hover:border-ink hover:text-ink inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm transition-colors"
                 >
                   {category.name}
-                  {items.length ? <span className="text-stone">{items.length}</span> : null}
+                  {items.length ? <span className="text-muted">{items.length}</span> : null}
                 </a>
               </li>
             ))}
@@ -75,11 +75,11 @@ export default async function TreatmentsIndexPage() {
                 <h2 id={`${category.slug}-title`} className="text-h2">
                   {category.name}
                 </h2>
-                <p className="text-graphite mt-3">{category.shortDescription}</p>
+                <p className="text-ink-soft mt-3">{category.shortDescription}</p>
               </div>
               <Link
                 href={categoryPath(category)}
-                className="text-taupe-deep hover:text-charcoal inline-flex shrink-0 items-center gap-2 text-sm font-medium"
+                className="text-accent-deep hover:text-ink inline-flex shrink-0 items-center gap-2 text-sm font-medium"
               >
                 Vai alla sezione <ArrowRight aria-hidden className="size-4" />
               </Link>

@@ -36,7 +36,7 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
           className="h-auto w-full"
         />
         {media.caption ? (
-          <figcaption className="text-stone mt-3 text-sm">{media.caption}</figcaption>
+          <figcaption className="text-muted mt-3 text-sm">{media.caption}</figcaption>
         ) : null}
       </figure>
     )
